@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Chiptune } from "@/lib/chiptune";
-import { PAD, SPACING, cursorPush, warp } from "@/lib/grid";
+import { MAX_SHIFT, PAD, SPACING, cursorPush, gridStrength, warp } from "@/lib/grid";
 
 type Cell = { q: number; r: number };
 type Status = "ready" | "playing" | "paused" | "over";
@@ -93,7 +93,9 @@ export default function SnakeGame() {
     let qMin = 0, qMax = 0, rMin = 0, rMax = 0;
     const computeBounds = () => {
       const b = area.getBoundingClientRect();
-      const m = SPACING * 0.6;
+      // leave room for the border (half a cell outside the board) plus the most the grid can bend,
+      // so the board never bends off screen
+      const m = SPACING * 0.5 + MAX_SHIFT * gridStrength() + 4;
       qMin = Math.ceil((b.left + m) / SPACING) + PAD;
       qMax = Math.floor((b.right - m) / SPACING) + PAD;
       rMin = Math.ceil((b.top + m) / SPACING) + PAD;

@@ -7,6 +7,20 @@ export const SPACING = 32;
 export const PAD = 4; // extra rows/cols beyond the edges so bent lines never show a gap
 export const WARP = 22; // how far (px) the big waves bend the grid
 export const NOISE = 14; // how far (px) the random wobble moves it
+/** Worst-case distance (px) a point moves at full strength (measured across the screen and time). */
+export const MAX_SHIFT = 75;
+
+// ---- strength: full on wide screens, gentler on narrow ones so nothing bends off a phone screen
+let strength = 1;
+const updateStrength = () => {
+  strength = Math.min(1, Math.max(0.45, window.innerWidth / 1100));
+};
+if (typeof window !== "undefined") {
+  updateStrength();
+  window.addEventListener("resize", updateStrength);
+}
+/** 0.45..1: how strongly the grid bends at the current screen width. */
+export const gridStrength = () => strength;
 
 // ---- smooth value noise (seeded, so every canvas computes the same grid)
 const PERM = (() => {
@@ -74,7 +88,7 @@ export function warp(gx: number, gy: number, t: number, still = false): [number,
   x += (y - 450) * 0.018 * Math.sin(s * 0.9);
   y += (x - 700) * 0.012 * Math.sin(s * 0.7 + 1.3);
 
-  return [x, y];
+  return [gx + (x - gx) * strength, gy + (y - gy) * strength];
 }
 
 /** How the grid bulges away from the cursor. */
