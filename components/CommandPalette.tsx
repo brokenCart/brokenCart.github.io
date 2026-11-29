@@ -1,0 +1,281 @@
+"use client";
+
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { OPEN_PALETTE_EVENT, toggleTheme } from "@/lib/theme";
+
+type PostItem = { slug: string; title: string };
+type Links = { github: string; linkedin: string; dotfiles: string };
+
+type Command = {
+  id: string;
+  group: "Go to" | "Writing" | "Actions" | "Links";
+  label: string;
+  hint?: string;
+  keywords?: string;
+  run: () => void | "keep-open";
+};
+
+const SECTIONS = [
+  { id: "top", label: "Home" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "writing", label: "Writing" },
+  { id: "volunteering", label: "Volunteering" },
+  { id: "contact", label: "Contact" },
+];
+
+export default function CommandPalette({
+  posts,
+  email,
+  links,
+}: {
+  posts: PostItem[];
+  email: string;
+  links: Links;
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const [status, setStatus] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const lastFocus = useRef<HTMLElement | null>(null);
+  const listId = useId();
+
+  const close = useCallback(() => {
+    setOpen(false);
+    setQuery("");
+    setActive(0);
+    setStatus("");
+    lastFocus.current?.focus?.();
+  }, []);
+
+  const goToSection = useCallback(
+    (id: string) => {
+      if (pathname === "/") {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          history.replaceState(null, "", id === "top" ? "/" : `#${id}`);
+          return;
+        }
+      }
+      router.push(id === "top" ? "/" : `/#${id}`);
+    },
+    [pathname, router],
+  );
+
+  const commands = useMemo<Command[]>(
+    () => [
+      ...SECTIONS.map((s) => ({
+        id: `go-${s.id}`,
+        group: "Go to" as const,
+        label: s.label,
+        run: () => goToSection(s.id),
+      })),
+      ...posts.map((p) => ({
+        id: `post-${p.slug}`,
+        group: "Writing" as const,
+        label: p.title,
+        keywords: "post blog note",
+        run: () => router.push(`/writing/${p.slug}/`),
+      })),
+      {
+        id: "theme",
+        group: "Actions",
+        label: "Toggle dark mode",
+        keywords: "theme light dark",
+        run: () => toggleTheme(),
+      },
+      {
+        id: "copy-email",
+        group: "Actions",
+        label: "Copy email address",
+        hint: email,
+        keywords: "mail contact",
+        run: () => {
+          navigator.clipboard?.writeText(email).then(
+            () => setStatus("Copied " + email),
+            () => setStatus("Couldn't copy. It's " + email),
+          );
+          setTimeout(close, 900);
+          return "keep-open";
+        },
+      },
+      {
+        id: "github",
+        group: "Links",
+        label: "GitHub",
+        hint: links.github.replace("https://", ""),
+        keywords: "code repos",
+        run: () => { window.open(links.github, "_blank", "noopener"); },
+      },
+      {
+        id: "linkedin",
+        group: "Links",
+        label: "LinkedIn",
+        hint: links.linkedin.replace("https://www.", ""),
+        run: () => { window.open(links.linkedin, "_blank", "noopener"); },
+      },
+      {
+        id: "dotfiles",
+        group: "Links",
+        label: "Dotfiles",
+        hint: "i use arch btw",
+        keywords: "arch hyprland linux rice config",
+        run: () => { window.open(links.dotfiles, "_blank", "noopener"); },
+      },
+    ],
+    [posts, email, links, goToSection, router, close],
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return commands;
+    return commands.filter((c) =>
+      `${c.group} ${c.label} ${c.hint ?? ""} ${c.keywords ?? ""}`.toLowerCase().includes(q),
+    );
+  }, [commands, query]);
+
+  // Global shortcut + header button
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen((o) => {
+          if (!o) lastFocus.current = document.activeElement as HTMLElement;
+          return !o;
+        });
+      }
+    };
+    const onOpen = () => {
+      lastFocus.current = document.activeElement as HTMLElement;
+      setOpen(true);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener(OPEN_PALETTE_EVENT, onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_PALETTE_EVENT, onOpen);
+    };
+  }, []);
+
+  // Focus the input and lock page scroll while open
+  useEffect(() => {
+    if (!open) return;
+    inputRef.current?.focus();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
+  // Keep the active option in view
+  useEffect(() => {
+    listRef.current
+      ?.querySelector<HTMLElement>(`[data-index="${active}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [active]);
+
+  const runCommand = (c: Command | undefined) => {
+    if (!c) return;
+    const result = c.run();
+    if (result !== "keep-open") close();
+  };
+
+  const onInputKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive((i) => (filtered.length ? (i + 1) % filtered.length : 0));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((i) => (filtered.length ? (i - 1 + filtered.length) % filtered.length : 0));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      runCommand(filtered[active]);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    } else if (e.key === "Tab") {
+      e.preventDefault(); // keep focus inside the dialog
+    }
+  };
+
+  if (!open) return null;
+
+  let lastGroup = "";
+
+  return (
+    <div className="palette-backdrop" onMouseDown={close}>
+      <div
+        className="palette"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        onMouseDown={(e) => e.stopPropagation()}
+      >
+        <div className="palette-input-row">
+          <span className="palette-prompt" aria-hidden="true">&gt;</span>
+          <input
+            ref={inputRef}
+            className="palette-input"
+            type="text"
+            placeholder="Type a command or search…"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActive(0);
+            }}
+            onKeyDown={onInputKey}
+            role="combobox"
+            aria-expanded="true"
+            aria-controls={listId}
+            aria-activedescendant={filtered[active] ? `${listId}-${filtered[active].id}` : undefined}
+            aria-autocomplete="list"
+            autoComplete="off"
+            spellCheck={false}
+          />
+        </div>
+
+        <ul className="palette-list" id={listId} role="listbox" ref={listRef}>
+          {filtered.length === 0 && <li className="palette-empty">No matches.</li>}
+          {filtered.map((c, i) => {
+            const showGroup = c.group !== lastGroup;
+            lastGroup = c.group;
+            return (
+              <li key={c.id} role="presentation">
+                {showGroup && <p className="palette-group">{c.group}</p>}
+                <div
+                  id={`${listId}-${c.id}`}
+                  role="option"
+                  aria-selected={i === active}
+                  data-index={i}
+                  className={`palette-option${i === active ? " is-active" : ""}`}
+                  onMouseMove={() => setActive(i)}
+                  onClick={() => runCommand(c)}
+                >
+                  <span>{c.label}</span>
+                  {c.hint && <span className="palette-hint">{c.hint}</span>}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p className="palette-footer" aria-live="polite">
+          {status || (
+            <span className="palette-keys">
+              <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+              <span><kbd>↵</kbd> open</span>
+              <span><kbd>esc</kbd> close</span>
+            </span>
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}
