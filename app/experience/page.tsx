@@ -4,7 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import Timeline from "@/components/Timeline";
 import { experience, volunteering } from "@/content/site";
 
-export const metadata: Metadata = { title: "Experience" };
+export const metadata: Metadata = { title: "Full Experience History" };
 
 /** Every experience and volunteering entry. The home page shows only the latest few. */
 export default function ExperiencePage() {
@@ -14,7 +14,7 @@ export default function ExperiencePage() {
       <main>
         <div className="history-head">
           <Link className="post-back mono-link" href="/">cd ~</Link>
-          <h1>Full History</h1>
+          <h1>Full Experience History</h1>
         </div>
 
         <section id="work" className="section">
