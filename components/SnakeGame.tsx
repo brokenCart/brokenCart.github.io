@@ -72,7 +72,7 @@ export default function SnakeGame() {
     const themeObserver = new MutationObserver(readColors);
     themeObserver.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
-    // ---- music (created on the first start, since browsers need a key press or tap first)
+    // ---- music (created on the first start, since browsers need a key press or swipe first)
     try { mutedRef.current = localStorage.getItem("snake-muted") === "1"; } catch { /* no storage */ }
     setMuted(mutedRef.current);
     let music: Chiptune | null = null;
@@ -121,7 +121,6 @@ export default function SnakeGame() {
     let state: Status = "ready";
     let points = 0;
     let lastStep = 0;
-    let waiting = false; // after a tap-to-start on touch, hold still until the first swipe
 
     // ---- particles
     type Particle = {
@@ -172,42 +171,45 @@ export default function SnakeGame() {
       snake = [{ q: cq, r: cr }, { q: cq - 1, r: cr }, { q: cq - 2, r: cr }];
       dir = "right";
       queue.length = 0;
-      waiting = false;
       points = 0;
       setScore(0);
       placeFruit();
     };
 
-    const start = (fromTap: boolean) => {
-      if (state === "over") reset();
-      waiting = fromTap;
-      lastStep = performance.now();
-      setState("playing");
-    };
-    const togglePause = (fromTap: boolean) => {
-      if (state === "playing") setState("paused");
-      else if (state === "paused") { lastStep = performance.now(); setState("playing"); }
-      else start(fromTap);
+    /** At the start of a game: keep the head where it is and line the body up behind it. */
+    const face = (d: Dir) => {
+      const h = snake[0];
+      const v = DIRS[d];
+      snake = [h, { q: h.q - v.q, r: h.r - v.r }, { q: h.q - 2 * v.q, r: h.r - 2 * v.r }];
+      dir = d;
+      queue.length = 0;
     };
 
-    const turn = (d: Dir, fromTouch: boolean) => {
-      const last = queue.length ? queue[queue.length - 1] : dir;
-      const fresh = state === "ready" || state === "over";
-      if (fresh) {
-        if (!fromTouch) return; // on a keyboard only Space starts the game
-        start(false);
-      }
-      if (fresh || waiting) {
-        // first move of a game: go whichever way was pressed, turning around if needed
-        if (opposite(d, dir)) snake.reverse();
-        dir = d;
+    /** Start (or restart) a game heading in direction d. */
+    const begin = (d: Dir) => {
+      if (state === "over") reset();
+      face(d);
+      lastStep = performance.now() + 150; // a short beat before the first move
+      setState("playing");
+    };
+
+    /** A direction input: starts, restarts or resumes the game, or steers while playing. */
+    const steer = (d: Dir) => {
+      if (state === "ready" || state === "over") { begin(d); return; }
+      if (state === "paused") {
         queue.length = 0;
-        waiting = false;
+        if (d !== dir && !opposite(d, dir)) queue.push(d);
         lastStep = performance.now();
+        setState("playing");
         return;
       }
-      if (state !== "playing") return;
+      const last = queue.length ? queue[queue.length - 1] : dir;
       if (d !== last && !opposite(d, last) && queue.length < 3) queue.push(d);
+    };
+
+    /** Space or a tap: pause only. Resuming is done with a direction key or swipe. */
+    const pause = () => {
+      if (state === "playing") setState("paused");
     };
 
     const interval = () => Math.max(65, 140 - points * 3);
@@ -258,11 +260,11 @@ export default function SnakeGame() {
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
       if (KEY_DIRS[e.key]) {
         e.preventDefault();
-        turn(KEY_DIRS[e.key], false);
+        steer(KEY_DIRS[e.key]);
       } else if (e.key === " ") {
         if (target && (target.tagName === "A" || target.tagName === "BUTTON")) return;
         e.preventDefault();
-        togglePause(false);
+        pause();
       }
     };
     let sx = 0, sy = 0, st = 0, tracking = false;
@@ -276,9 +278,9 @@ export default function SnakeGame() {
       const dx = e.clientX - sx, dy = e.clientY - sy;
       const dist = Math.max(Math.abs(dx), Math.abs(dy));
       // strict tap: barely moved and quick, so a short swipe never counts as a pause
-      if (dist < 10 && performance.now() - st < 300) { togglePause(true); return; }
+      if (dist < 10 && performance.now() - st < 300) { pause(); return; }
       if (dist < 24) return; // too small to be a swipe, too sloppy to be a tap
-      turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"), true);
+      steer(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
     };
     window.addEventListener("keydown", onKey);
     area.addEventListener("pointerdown", onDown);
@@ -423,7 +425,7 @@ export default function SnakeGame() {
 
     let raf = 0;
     const frame = (t: number) => {
-      if (state === "playing" && !waiting && t - lastStep >= interval()) {
+      if (state === "playing" && t - lastStep >= interval()) {
         lastStep = t;
         step(t);
       }
@@ -477,8 +479,8 @@ export default function SnakeGame() {
         <p className="snake-help">
           {status === "ready" && (
             <>
-              <span className="on-keys"><Hint keys={<kbd>Space</kbd>} label="Start" /></span>
-              <span className="on-touch">Tap to Start, Swipe to Steer</span>
+              <span className="on-keys"><Hint keys={<><Arrows /><span className="key-or">/</span><Wasd /></>} label="Start" /></span>
+              <span className="on-touch">Swipe to Start</span>
             </>
           )}
           {status === "playing" && (
@@ -489,14 +491,14 @@ export default function SnakeGame() {
           )}
           {status === "paused" && (
             <>
-              <span className="on-keys"><span className="hint-state">Paused</span><Hint keys={<kbd>Space</kbd>} label="Resume" /></span>
-              <span className="on-touch">Paused · Tap to Resume</span>
+              <span className="on-keys"><span className="hint-state">Paused</span><Hint keys={<><Arrows /><span className="key-or">/</span><Wasd /></>} label="Resume" /></span>
+              <span className="on-touch">Paused · Swipe to Resume</span>
             </>
           )}
           {status === "over" && (
             <>
-              <span className="on-keys"><span className="hint-state">Game Over</span><Hint keys={<kbd>Space</kbd>} label="Play Again" /></span>
-              <span className="on-touch">Game Over · Tap to Play Again</span>
+              <span className="on-keys"><span className="hint-state">Game Over</span><Hint keys={<><Arrows /><span className="key-or">/</span><Wasd /></>} label="Play Again" /></span>
+              <span className="on-touch">Game Over · Swipe to Play Again</span>
             </>
           )}
         </p>
