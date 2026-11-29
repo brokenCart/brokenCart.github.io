@@ -1,5 +1,5 @@
 ---
-title: Example post (template)
+title: Example Post (Template)
 date: 2026-11-29
 tag: notes
 draft: true

@@ -9,7 +9,7 @@ type Links = { github: string; linkedin: string; dotfiles: string };
 
 type Command = {
   id: string;
-  group: "Go to" | "Writing" | "Actions" | "Links";
+  group: "Go To" | "Writing" | "Actions" | "Links";
   label: string;
   /** Items with the same cluster are related and sit together without a divider. */
   cluster?: string;
@@ -42,6 +42,7 @@ export default function CommandPalette({
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [status, setStatus] = useState("");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
@@ -75,7 +76,7 @@ export default function CommandPalette({
       ...SECTIONS.flatMap((s): Command[] => {
         const section: Command = {
           id: `go-${s.id}`,
-          group: "Go to",
+          group: "Go To",
           label: s.label,
           cluster: s.id,
           run: () => goToSection(s.id),
@@ -84,7 +85,7 @@ export default function CommandPalette({
         if (s.id === "experience")
           return [section, {
             id: "go-history",
-            group: "Go to",
+            group: "Go To",
             label: "Full Experience History",
             cluster: "experience",
             keywords: "experience volunteering past roles timeline cv resume",
@@ -93,7 +94,7 @@ export default function CommandPalette({
         if (s.id === "projects")
           return [section, {
             id: "go-all-projects",
-            group: "Go to",
+            group: "Go To",
             label: "All Projects",
             cluster: "projects",
             keywords: "repos github work builds",
@@ -111,20 +112,27 @@ export default function CommandPalette({
       {
         id: "theme",
         group: "Actions",
-        label: "Toggle dark mode",
-        keywords: "theme light dark",
+        label: theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme",
+        keywords: "theme light dark mode toggle",
         run: () => toggleTheme(),
+      },
+      {
+        id: "snake",
+        group: "Actions",
+        label: "Play Snake",
+        keywords: "game fun easter egg",
+        run: () => router.push("/snake/"),
       },
       {
         id: "copy-email",
         group: "Actions",
-        label: "Copy email address",
+        label: "Copy Email Address",
         hint: email,
         keywords: "mail contact",
         run: () => {
           navigator.clipboard?.writeText(email).then(
             () => setStatus("Copied " + email),
-            () => setStatus("Couldn't copy. It's " + email),
+            () => setStatus("Couldn't Copy. It's " + email),
           );
           setTimeout(close, 900);
           return "keep-open";
@@ -154,7 +162,7 @@ export default function CommandPalette({
         run: () => { window.open(links.dotfiles, "_blank", "noopener"); },
       },
     ],
-    [posts, email, links, goToSection, router, close],
+    [posts, email, links, goToSection, router, close, theme],
   );
 
   const filtered = useMemo(() => {
@@ -186,6 +194,16 @@ export default function CommandPalette({
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(OPEN_PALETTE_EVENT, onOpen);
     };
+  }, []);
+
+  // Track the current theme so the label always offers the opposite one
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setTheme(root.dataset.theme === "dark" ? "dark" : "light");
+    read();
+    const obs = new MutationObserver(read);
+    obs.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => obs.disconnect();
   }, []);
 
   // Focus the input and lock page scroll while open
@@ -250,7 +268,7 @@ export default function CommandPalette({
             ref={inputRef}
             className="palette-input"
             type="text"
-            placeholder="Type a command or search…"
+            placeholder="Type a Command or Search…"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -268,7 +286,7 @@ export default function CommandPalette({
         </div>
 
         <ul className="palette-list" id={listId} role="listbox" ref={listRef}>
-          {filtered.length === 0 && <li className="palette-empty">No matches.</li>}
+          {filtered.length === 0 && <li className="palette-empty">No Matches</li>}
           {filtered.map((c, i) => {
             const cluster = c.cluster ?? c.group;
             const showGroup = c.group !== lastGroup;
@@ -298,9 +316,9 @@ export default function CommandPalette({
         <p className="palette-footer" aria-live="polite">
           {status || (
             <span className="palette-keys">
-              <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
-              <span><kbd>↵</kbd> open</span>
-              <span><kbd>esc</kbd> close</span>
+              <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+              <span><kbd>↵</kbd> Open</span>
+              <span><kbd>Esc</kbd> Close</span>
             </span>
           )}
         </p>

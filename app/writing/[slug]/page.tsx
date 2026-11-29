@@ -31,7 +31,7 @@ export default async function PostPage({ params }: Props) {
     <>
       <SiteHeader />
       <article className="post">
-        <Link className="post-back" href="/#writing">← All writing</Link>
+        <Link className="post-back" href="/#writing">← All Writing</Link>
         <h1>{post.title}</h1>
         <p className="meta">
           {formatDate(post.date)}

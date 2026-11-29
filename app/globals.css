@@ -14,6 +14,9 @@
   --on-accent: #FFF8EE;
   --grid-dot: rgba(160, 135, 110, 0.26);
   --grid-line: rgba(160, 135, 110, 0.13);
+  --snake: #E4572E;
+  --snake-head: #C2410C;
+  --fruit: #E11D74;
   --term-bg: #2A1F1A;
   --term-fg: #F6EFE4;
 
@@ -39,6 +42,9 @@
   --on-accent: #1C1512;
   --grid-dot: rgba(200, 170, 140, 0.16);
   --grid-line: rgba(200, 170, 140, 0.07);
+  --snake: #FF7A45;
+  --snake-head: #FF9A6B;
+  --fruit: #FF4D94;
   --term-bg: #120D0B;
   --term-fg: #F3E6D6;
 }
@@ -169,21 +175,21 @@ h1, h2, h3, p { margin: 0; }
 .palette-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  min-height: 32px;
-  padding: 0 8px;
-  border: 1px solid var(--line);
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--muted-mono);
   cursor: pointer;
 }
-.palette-btn:hover { border-color: var(--line-strong); color: var(--accent); }
+.palette-btn:hover { color: var(--accent); }
+.palette-btn:hover kbd { border-color: var(--accent); }
 /* Which label shows is decided by <html data-kbd>, set before first paint.
    Without JS the palette can't open, so the button stays hidden. */
 .palette-btn { display: none; }
 :root[data-kbd] .palette-btn { display: inline-flex; }
-.palette-btn > span { display: none; gap: 3px; }
+.palette-btn > span { display: none; gap: 4px; }
 .palette-btn .kbd-touch { display: none; }
 :root[data-kbd="mac"] .palette-btn .kbd-mac,
 :root[data-kbd="other"] .palette-btn .kbd-other { display: inline-flex; }
@@ -195,9 +201,21 @@ h1, h2, h3, p { margin: 0; }
   border-color: transparent;
 }
 .palette-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* keys drawn as little keycaps */
 kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--bg);
+  color: inherit;
   font-family: var(--ff-mono);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1;
 }
 
@@ -296,7 +314,7 @@ kbd {
   font-size: 12px;
   color: var(--muted-mono);
 }
-.palette-footer kbd { margin-right: 3px; }
+.palette-footer kbd { margin-right: 4px; }
 .palette-keys { display: contents; }
 :root[data-kbd="touch"] .palette-footer:has(> .palette-keys) { display: none; }
 
@@ -536,6 +554,69 @@ a.btw:hover { text-decoration: underline; }
 .not-found-link { margin-top: 28px; font-size: 16px; }
 .mono-link { font-family: var(--ff-mono); }
 
+/* ---------- Snake ---------- */
+.snake-page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 190px);
+  min-height: 360px;
+  padding-top: 32px;
+}
+.snake-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 24px;
+}
+.snake-hud h1 { font-family: var(--ff-display); font-weight: 600; font-size: 32px; line-height: 1.1; }
+.snake-hud .meta { margin-top: 0; }
+.snake-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 6px; }
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-mono);
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.music-btn:hover { color: var(--accent); border-color: var(--line-strong); }
+.music-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.music-btn[aria-pressed="false"] { opacity: 0.75; }
+.snake-help { font-family: var(--ff-mono); font-size: 13px; color: var(--muted-mono); }
+.snake-help .on-keys { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.hint { display: inline-flex; align-items: center; gap: 8px; }
+.hint-state { color: var(--ink); }
+.key-or { color: var(--muted-mono); opacity: 0.7; }
+/* inverted-T key cluster */
+.key-t {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 18px);
+  grid-template-rows: repeat(2, 18px);
+  gap: 2px;
+}
+.key-t kbd { min-width: 0; width: 18px; height: 18px; padding: 0; font-size: 10px; border-radius: 4px; }
+.key-t .t-up { grid-column: 2; grid-row: 1; }
+.key-t kbd:not(.t-up) { grid-row: 2; }
+.snake-area { flex: 1; margin-top: 24px; touch-action: none; }
+.snake-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.on-touch { display: none; }
+:root[data-kbd="touch"] .on-keys { display: none; }
+:root[data-kbd="touch"] .on-touch { display: inline; }
+
 /* ---------- Phones ---------- */
 @media (max-width: 860px) {
   .page { padding: 20px 20px 40px; }
@@ -550,6 +631,9 @@ a.btw:hover { text-decoration: underline; }
     padding-bottom: 12px;
   }
   .site-name { font-size: 20px; }
+  .snake-page { height: calc(100dvh - 130px); padding-top: 20px; }
+  .snake-hud h1 { font-size: 26px; }
+  .music-btn { min-height: 40px; }
   .site-header > .site-nav { display: none; }
   .mobile-menu { display: block; }
   .theme-toggle { margin-right: 0; }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { PAD, SPACING, cursorPush, warp as warpAt } from "@/lib/grid";
 
 /**
  * A faint curvilinear grid behind the page.
@@ -20,10 +21,6 @@ export default function CircuitBackground() {
     if (!canvas || !ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const SPACING = 32;
-    const RADIUS = 135;
-    const WARP = 22; // how far (px) the grid bends
-    const PAD = 2; // extra rows/cols beyond the edges so bent lines never show a gap
 
     type Pt = { gx: number; gy: number; x: number; y: number; e: number };
     let W = 0, H = 0, cols = 0, rows = 0;
@@ -46,17 +43,7 @@ export default function CircuitBackground() {
     const themeObserver = new MutationObserver(readColors);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-    // Smooth warp: sum of a few low-frequency waves, slowly drifting with time.
-    const warp = (gx: number, gy: number, t: number): [number, number] => {
-      const s = reduce ? 0 : t * 0.00006;
-      const dx =
-        Math.sin(gy * 0.0042 + s * 1.3) * 0.6 +
-        Math.sin((gx + gy) * 0.0023 - s) * 0.4;
-      const dy =
-        Math.sin(gx * 0.0037 - s * 1.1) * 0.6 +
-        Math.cos((gx - gy) * 0.0021 + s * 0.8) * 0.4;
-      return [gx + dx * WARP, gy + dy * WARP];
-    };
+    const warp = (gx: number, gy: number, t: number) => warpAt(gx, gy, t, reduce);
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -100,15 +87,9 @@ export default function CircuitBackground() {
 
       for (const p of pts) {
         const [bx, by] = warp(p.gx, p.gy, t);
-        const dx = bx - mx, dy = by - my;
-        const d = Math.sqrt(dx * dx + dy * dy) || 1;
-        let tx = bx, ty = by, e = 0;
-        if (d < RADIUS) {
-          const f = 1 - d / RADIUS;
-          tx += (dx / d) * f * f * 9;
-          ty += (dy / d) * f * f * 9;
-          e = f;
-        }
+        const [ox, oy, f] = cursorPush(bx, by, mx, my);
+        const tx = bx + ox, ty = by + oy;
+        let e = f;
         if (!reduce) {
           const w = 0.5 + 0.5 * Math.sin(bx * 0.011 + by * 0.005 - t * 0.0008);
           e += Math.pow(w, 12) * 0.25;

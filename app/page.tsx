@@ -83,7 +83,10 @@ export default function Home() {
 
       <footer className="site-footer">
         <p>
-          © {new Date().getFullYear()} {site.name}
+          © {new Date().getFullYear()}{" "}
+          <Link className="btw" href="/snake/" title="Play Snake">
+            {site.name}
+          </Link>
           <span className="btw" aria-hidden="true"> · </span>
           <a className="btw" href={site.links.dotfiles}>i use arch btw</a>
         </p>
