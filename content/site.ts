@@ -18,6 +18,10 @@ export const site = {
   },
 };
 
+// How many entries the home page shows per timeline. When a list is longer,
+// a "Full history" link to /experience appears. Keep lists newest first.
+export const HOME_TIMELINE_LIMIT = 3;
+
 export type TimelineEntry = {
   dates: string;
   title: string;
@@ -57,6 +61,10 @@ export const volunteering: TimelineEntry[] = [
     description: "Taught underprivileged kids in Pilani, Rajasthan.",
   },
 ];
+
+// How many projects the home page shows. When there are more, an
+// "All projects" link to /projects appears. Keep the list newest first.
+export const HOME_PROJECTS_LIMIT = 3;
 
 export type Project = {
   year: string;

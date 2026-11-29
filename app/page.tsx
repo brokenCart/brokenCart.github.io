@@ -1,7 +1,8 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import Timeline from "@/components/Timeline";
-import { experience, projects, site, volunteering } from "@/content/site";
+import ProjectList from "@/components/ProjectList";
+import { HOME_PROJECTS_LIMIT, HOME_TIMELINE_LIMIT, experience, projects, site, volunteering } from "@/content/site";
 import { formatDate, getPublishedPosts } from "@/lib/posts";
 
 export default function Home() {
@@ -19,26 +20,19 @@ export default function Home() {
 
         <section id="experience" className="section section-first">
           <h2>Experience</h2>
-          <Timeline items={experience} />
+          <Timeline
+            items={experience.slice(0, HOME_TIMELINE_LIMIT)}
+            more={experience.length > HOME_TIMELINE_LIMIT ? { href: "/experience/", label: "Full Experience History →" } : undefined}
+          />
         </section>
 
         <section id="projects" className="section">
           <h2>Projects</h2>
           <p className="section-intro">Small things I&apos;ve worked on while learning.</p>
-          <div className="rows">
-            {projects.map((p) => (
-              <article key={p.name} className="row">
-                <p className="row-label">{p.year}</p>
-                <div className="row-body">
-                  <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
-                  <p className="desc">{p.description}</p>
-                  <ul className="tags">
-                    {p.tags.map((t) => <li key={t}>{t}</li>)}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProjectList
+            projects={projects.slice(0, HOME_PROJECTS_LIMIT)}
+            more={projects.length > HOME_PROJECTS_LIMIT ? { href: "/projects/", label: "All Projects →" } : undefined}
+          />
         </section>
 
         <section id="writing" className="section">
@@ -65,7 +59,14 @@ export default function Home() {
 
         <section id="volunteering" className="section">
           <h2>Volunteering</h2>
-          <Timeline items={volunteering} />
+          <Timeline
+            items={volunteering.slice(0, HOME_TIMELINE_LIMIT)}
+            more={
+              volunteering.length > HOME_TIMELINE_LIMIT
+                ? { href: "/experience/#volunteering", label: "Full Volunteering History →" }
+                : undefined
+            }
+          />
         </section>
 
         <section id="contact" className="section">

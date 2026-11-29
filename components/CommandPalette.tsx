@@ -11,6 +11,8 @@ type Command = {
   id: string;
   group: "Go to" | "Writing" | "Actions" | "Links";
   label: string;
+  /** Items with the same cluster are related and sit together without a divider. */
+  cluster?: string;
   hint?: string;
   keywords?: string;
   run: () => void | "keep-open";
@@ -70,12 +72,35 @@ export default function CommandPalette({
 
   const commands = useMemo<Command[]>(
     () => [
-      ...SECTIONS.map((s) => ({
-        id: `go-${s.id}`,
-        group: "Go to" as const,
-        label: s.label,
-        run: () => goToSection(s.id),
-      })),
+      ...SECTIONS.flatMap((s): Command[] => {
+        const section: Command = {
+          id: `go-${s.id}`,
+          group: "Go to",
+          label: s.label,
+          cluster: s.id,
+          run: () => goToSection(s.id),
+        };
+        // full-page versions sit right under their section
+        if (s.id === "experience")
+          return [section, {
+            id: "go-history",
+            group: "Go to",
+            label: "Full Experience History",
+            cluster: "experience",
+            keywords: "experience volunteering past roles timeline cv resume",
+            run: () => router.push("/experience/"),
+          }];
+        if (s.id === "projects")
+          return [section, {
+            id: "go-all-projects",
+            group: "Go to",
+            label: "All Projects",
+            cluster: "projects",
+            keywords: "repos github work builds",
+            run: () => router.push("/projects/"),
+          }];
+        return [section];
+      }),
       ...posts.map((p) => ({
         id: `post-${p.slug}`,
         group: "Writing" as const,
@@ -208,6 +233,7 @@ export default function CommandPalette({
   if (!open) return null;
 
   let lastGroup = "";
+  let lastCluster = "";
 
   return (
     <div className="palette-backdrop" onMouseDown={close}>
@@ -244,10 +270,13 @@ export default function CommandPalette({
         <ul className="palette-list" id={listId} role="listbox" ref={listRef}>
           {filtered.length === 0 && <li className="palette-empty">No matches.</li>}
           {filtered.map((c, i) => {
+            const cluster = c.cluster ?? c.group;
             const showGroup = c.group !== lastGroup;
+            const separate = i > 0 && (showGroup || cluster !== lastCluster);
             lastGroup = c.group;
+            lastCluster = cluster;
             return (
-              <li key={c.id} role="presentation">
+              <li key={c.id} role="presentation" className={separate ? "palette-sep" : undefined}>
                 {showGroup && <p className="palette-group">{c.group}</p>}
                 <div
                   id={`${listId}-${c.id}`}
