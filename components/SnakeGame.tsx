@@ -93,13 +93,34 @@ export default function SnakeGame() {
     let qMin = 0, qMax = 0, rMin = 0, rMax = 0;
     const computeBounds = () => {
       const b = area.getBoundingClientRect();
+      const vw = window.innerWidth, vh = window.innerHeight;
       // leave room for the border (half a cell outside the board) plus the most the grid can bend,
       // so the board never bends off screen
       const m = SPACING * 0.5 + MAX_SHIFT * gridStrength() + 4;
-      qMin = Math.ceil((b.left + m) / SPACING) + PAD;
-      qMax = Math.floor((b.right - m) / SPACING) + PAD;
-      rMin = Math.ceil((b.top + m) / SPACING) + PAD;
-      rMax = Math.floor((b.bottom - m) / SPACING) + PAD;
+      // phones: use the full screen width, not just the page column; always run to the screen bottom
+      const narrow = vw <= 860;
+      const left = narrow ? 0 : b.left;
+      const right = narrow ? vw : b.right;
+      [qMin, qMax] = fitAxis(left + m, right - m);
+      [rMin, rMax] = fitAxis(b.top + m, vh - m);
+    };
+
+    /**
+     * The most grid lines that fit between lo and hi (in px), picked so the gap on
+     * each side is as even as possible. Returns [first, last] node indices.
+     */
+    const fitAxis = (lo: number, hi: number): [number, number] => {
+      for (let n = Math.max(1, Math.floor((hi - lo) / SPACING) + 1); n > 1; n--) {
+        const span = (n - 1) * SPACING;
+        const first = Math.round(((lo + hi) / 2 - span / 2) / SPACING);
+        const firstPx = first * SPACING;
+        if (firstPx >= lo - 0.5 && firstPx + span <= hi + 0.5) return [first + PAD, first + n - 1 + PAD];
+        // the centred choice is just outside the range: try nudging one cell either way
+        if (firstPx + SPACING >= lo && firstPx + SPACING + span <= hi) return [first + 1 + PAD, first + n + PAD];
+        if (firstPx - SPACING >= lo && firstPx - SPACING + span <= hi) return [first - 1 + PAD, first + n - 2 + PAD];
+      }
+      const only = Math.round((lo + hi) / 2 / SPACING);
+      return [only + PAD, only + PAD];
     };
 
     // follow the background exactly: warped grid, bulging away from the cursor
