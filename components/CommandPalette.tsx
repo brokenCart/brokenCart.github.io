@@ -177,8 +177,10 @@ export default function CommandPalette({
       {
         id: "theme",
         group: "Actions",
-        label: `Switch to ${getTheme(getTheme(themeId)?.counterpart)?.label ?? "Other Theme"}`,
+        label: getTheme(themeId)?.mode === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme",
         cluster: "theme",
+        // the exact theme it goes to, e.g. "Gruvbox Light"
+        hint: getTheme(getTheme(themeId)?.counterpart)?.label,
         keywords: "theme light dark mode toggle",
         run: () => toggleTheme(),
       },
