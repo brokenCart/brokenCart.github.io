@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CdLinks from "@/components/CdLinks";
+import PostContent from "@/components/PostContent";
 import SiteHeader from "@/components/SiteHeader";
 import { formatDate, getAllPosts, getPost } from "@/lib/posts";
 
@@ -37,7 +38,7 @@ export default async function PostPage({ params }: Props) {
           {formatDate(post.date)}
           {post.tag ? ` · ${post.tag}` : ""}
         </p>
-        <div className="post-content" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <PostContent html={post.html} />
       </article>
     </>
   );

@@ -781,6 +781,31 @@ a.btw:hover { text-decoration: underline; }
   box-decoration-break: clone;
 }
 .post-content pre { background: var(--term-bg); color: var(--term-fg); padding: 16px 20px; border-radius: 10px; overflow-x: auto; font-size: 15px; line-height: 1.6; }
+/* copy button: shows on hover/focus, always on touch screens */
+.code-block { position: relative; }
+.code-block > pre { margin-top: 0; margin-bottom: 0; }
+.code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--term-fg);
+  background: var(--term-bg);
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.15s, color 0.15s;
+}
+.code-block:hover .code-copy,
+.code-copy:focus-visible,
+.code-copy.is-done { opacity: 0.75; }
+.code-copy:hover { opacity: 1; }
+.code-copy.is-done { color: var(--accent); }
+@media (hover: none) { .code-copy { opacity: 0.6; } }
 .post-content pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 .post-content img { max-width: 100%; border-radius: 8px; }
 .post-content ul, .post-content ol { padding-left: 1.4em; }
@@ -918,6 +943,7 @@ a.btw:hover { text-decoration: underline; }
   .post { padding-top: 32px; }
   .post-content { font-size: 17px; line-height: 1.7; }
   .post-content pre { margin-left: -20px; margin-right: -20px; border-radius: 0; padding: 16px 20px; }
+  .code-copy { right: -12px; } /* the code box bleeds 20px past the text column here */
 
   .palette-backdrop { padding: 12px 12px 12px; align-items: flex-start; }
   .palette-list { max-height: 60vh; }

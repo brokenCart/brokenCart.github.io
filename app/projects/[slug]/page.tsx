@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CdLinks from "@/components/CdLinks";
+import PostContent from "@/components/PostContent";
 import SiteHeader from "@/components/SiteHeader";
 import { projects } from "@/content/site";
 import { getProject } from "@/lib/projects";
@@ -40,11 +41,11 @@ export default async function ProjectPage({ params }: Props) {
         {project.repo && (
           <p className="project-links">
             <a className="mono-link" href={project.repo}>
-              open {project.repo.replace(/^https?:\/\//, "")} ↗
+              open {project.repo.replace(/^https?:\/\//, "")}{"\u00a0↗"}
             </a>
           </p>
         )}
-        <div className="post-content" dangerouslySetInnerHTML={{ __html: project.html }} />
+        <PostContent html={project.html} />
       </article>
     </>
   );
