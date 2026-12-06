@@ -8,16 +8,24 @@ import { getPublishedPosts } from "@/lib/posts";
 import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
-const display = Fraunces({ subsets: ["latin"], weight: ["400", "600"], display: "block", variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "block", variable: "--font-body" });
+// display "swap": text shows straight away in a fallback font and switches
+// when the web font arrives. next/font sizes the fallback to match, so the
+// switch barely moves anything.
+const display = Fraunces({ subsets: ["latin"], weight: ["400", "600"], display: "swap", variable: "--font-display" });
+const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-body" });
 // Iosevka isn't on Google Fonts, so it's served from app/fonts: the latin
-// files from @fontsource/iosevka, cut down to the characters the site uses.
+// file from @fontsource/iosevka, cut down to the characters the site uses.
+// Not preloaded: it's only for small labels, and preloading it slowed the
+// other fonts by sharing the connection with them. No sized fallback: next/font
+// would size it against Arial, which isn't monospace; globals.css falls back
+// to the system monospace font instead.
 const mono = localFont({
   src: [
     { path: "./fonts/iosevka-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/iosevka-500.woff2", weight: "500", style: "normal" },
   ],
-  display: "block",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
   variable: "--font-mono",
 });
 
