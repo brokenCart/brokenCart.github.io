@@ -3,13 +3,14 @@
 import { toggleTheme } from "@/lib/theme";
 
 /**
- * Light/dark switch. The initial theme is set before paint by the inline
- * script in app/layout.tsx, so this only needs to flip it and remember it.
- * Both icons are always rendered; CSS shows the right one for the theme.
+ * Light/dark switch: flips to the current theme's counterpart (Gruvbox Light
+ * <-> Gruvbox Dark, and so on) and remembers it. The initial theme is set
+ * before paint by the inline script in app/layout.tsx. Both icons are always
+ * rendered; CSS shows the right one for the theme's mode.
  */
 export default function ThemeToggle() {
   return (
-    <button type="button" className="icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle dark mode">
+    <button type="button" className="icon-btn theme-toggle" onClick={toggleTheme} aria-label="Switch between light and dark">
       {/* moon: shown in light mode */}
       <svg className="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
         <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />

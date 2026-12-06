@@ -1,5 +1,16 @@
 /* ---------- Tokens ---------- */
 :root {
+  /* --font-display / --font-body / --font-mono come from next/font in app/layout.tsx */
+  --ff-display: var(--font-display), Georgia, serif;
+  --ff-body: var(--font-body), system-ui, -apple-system, sans-serif;
+  --ff-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Colour themes, in light/dark pairs (the list is in lib/theme.ts).
+   <html data-theme="<id>" data-mode="light|dark"> is set by the script in
+   app/layout.tsx before first paint. --shadow is an "r, g, b" triple. */
+:root,
+:root[data-theme="parchment"] {
   --bg: #F6EFE4;
   --ink: #2A1F1A;
   --ink-soft: #4A3B31;
@@ -19,15 +30,9 @@
   --fruit: #E11D74;
   --term-bg: #2A1F1A;
   --term-fg: #F6EFE4;
-
-  /* --font-display / --font-body / --font-mono come from next/font in app/layout.tsx */
-  --ff-display: var(--font-display), Georgia, serif;
-  --ff-body: var(--font-body), system-ui, -apple-system, sans-serif;
-  --ff-mono: var(--font-mono), ui-monospace, monospace;
+  --shadow: 42, 31, 26;
 }
-
-/* Dark theme: warm espresso. Set by the script in app/layout.tsx. */
-:root[data-theme="dark"] {
+:root[data-theme="espresso"] {
   --bg: #1C1512;
   --ink: #F3E6D6;
   --ink-soft: #D8C7B4;
@@ -47,10 +52,231 @@
   --fruit: #FF4D94;
   --term-bg: #120D0B;
   --term-fg: #F3E6D6;
+  --shadow: 0, 0, 0;
+}
+:root[data-theme="solarized-light"] {
+  --bg: #FDF6E3;
+  --ink: #073642;
+  --ink-soft: #3B555D;
+  --muted: #586E75;
+  --muted-mono: #536870;
+  --nav: #4D646B;
+  --line: #EEE8D5;
+  --line-strong: #D9D2BC;
+  --chip: #EEE8D5;
+  --accent: #1B6CA8;
+  --accent-hover: #0F4F80;
+  --on-accent: #FDF6E3;
+  --grid-dot: rgba(101, 123, 131, 0.26);
+  --grid-line: rgba(101, 123, 131, 0.13);
+  --snake: #859900;
+  --snake-head: #6C7A00;
+  --fruit: #D33682;
+  --term-bg: #002B36;
+  --term-fg: #EEE8D5;
+  --shadow: 0, 43, 54;
+}
+:root[data-theme="solarized-dark"] {
+  --bg: #002B36;
+  --ink: #EEE8D5;
+  --ink-soft: #BAC4C1;
+  --muted: #93A1A1;
+  --muted-mono: #8FA0A2;
+  --nav: #A8B4B3;
+  --line: #073642;
+  --line-strong: #18505E;
+  --chip: #073642;
+  --accent: #4AA3E0;
+  --accent-hover: #7CBCEA;
+  --on-accent: #002B36;
+  --grid-dot: rgba(131, 148, 150, 0.16);
+  --grid-line: rgba(131, 148, 150, 0.07);
+  --snake: #859900;
+  --snake-head: #B5C918;
+  --fruit: #D33682;
+  --term-bg: #00212A;
+  --term-fg: #EEE8D5;
+  --shadow: 0, 0, 0;
+}
+:root[data-theme="gruvbox-light"] {
+  --bg: #FBF1C7;
+  --ink: #3C3836;
+  --ink-soft: #504945;
+  --muted: #665C54;
+  --muted-mono: #6F6359;
+  --nav: #504945;
+  --line: #EBDBB2;
+  --line-strong: #D5C4A1;
+  --chip: #F2E5BC;
+  --accent: #AF3A03;
+  --accent-hover: #862C02;
+  --on-accent: #FBF1C7;
+  --grid-dot: rgba(146, 131, 116, 0.26);
+  --grid-line: rgba(146, 131, 116, 0.13);
+  --snake: #79740E;
+  --snake-head: #5E5A0B;
+  --fruit: #9D0006;
+  --term-bg: #282828;
+  --term-fg: #EBDBB2;
+  --shadow: 60, 56, 54;
+}
+:root[data-theme="gruvbox-dark"] {
+  --bg: #282828;
+  --ink: #EBDBB2;
+  --ink-soft: #D5C4A1;
+  --muted: #BDAE93;
+  --muted-mono: #A89984;
+  --nav: #D5C4A1;
+  --line: #3C3836;
+  --line-strong: #504945;
+  --chip: #32302F;
+  --accent: #FE8019;
+  --accent-hover: #FFA057;
+  --on-accent: #282828;
+  --grid-dot: rgba(168, 153, 132, 0.16);
+  --grid-line: rgba(168, 153, 132, 0.07);
+  --snake: #B8BB26;
+  --snake-head: #FABD2F;
+  --fruit: #FB4934;
+  --term-bg: #1D2021;
+  --term-fg: #EBDBB2;
+  --shadow: 0, 0, 0;
+}
+:root[data-theme="catppuccin-latte"] {
+  --bg: #EFF1F5;
+  --ink: #4C4F69;
+  --ink-soft: #5C5F77;
+  --muted: #62657C;
+  --muted-mono: #5F6279;
+  --nav: #5C5F77;
+  --line: #DCE0E8;
+  --line-strong: #BCC0CC;
+  --chip: #E6E9EF;
+  --accent: #7C2FE0;
+  --accent-hover: #6119C0;
+  --on-accent: #EFF1F5;
+  --grid-dot: rgba(124, 127, 147, 0.26);
+  --grid-line: rgba(124, 127, 147, 0.13);
+  --snake: #40A02B;
+  --snake-head: #2E7D1E;
+  --fruit: #D20F39;
+  --term-bg: #1E1E2E;
+  --term-fg: #CDD6F4;
+  --shadow: 76, 79, 105;
+}
+:root[data-theme="catppuccin-mocha"] {
+  --bg: #1E1E2E;
+  --ink: #CDD6F4;
+  --ink-soft: #BAC2DE;
+  --muted: #A6ADC8;
+  --muted-mono: #9DA3BD;
+  --nav: #BAC2DE;
+  --line: #313244;
+  --line-strong: #45475A;
+  --chip: #313244;
+  --accent: #CBA6F7;
+  --accent-hover: #DDC4FB;
+  --on-accent: #1E1E2E;
+  --grid-dot: rgba(147, 153, 178, 0.16);
+  --grid-line: rgba(147, 153, 178, 0.07);
+  --snake: #A6E3A1;
+  --snake-head: #94E2D5;
+  --fruit: #F38BA8;
+  --term-bg: #11111B;
+  --term-fg: #CDD6F4;
+  --shadow: 0, 0, 0;
+}
+:root[data-theme="rose-pine-dawn"] {
+  --bg: #FAF4ED;
+  --ink: #575279;
+  --ink-soft: #625D85;
+  --muted: #6A6686;
+  --muted-mono: #66627F;
+  --nav: #625D85;
+  --line: #F2E9E1;
+  --line-strong: #DFDAD9;
+  --chip: #F2E9E1;
+  --accent: #286983;
+  --accent-hover: #1B4D61;
+  --on-accent: #FAF4ED;
+  --grid-dot: rgba(152, 147, 165, 0.26);
+  --grid-line: rgba(152, 147, 165, 0.13);
+  --snake: #56949F;
+  --snake-head: #286983;
+  --fruit: #B4637A;
+  --term-bg: #191724;
+  --term-fg: #E0DEF4;
+  --shadow: 87, 82, 121;
+}
+:root[data-theme="rose-pine"] {
+  --bg: #191724;
+  --ink: #E0DEF4;
+  --ink-soft: #CFCDE6;
+  --muted: #A6A2C2;
+  --muted-mono: #908CAA;
+  --nav: #C4C1DC;
+  --line: #26233A;
+  --line-strong: #403D52;
+  --chip: #26233A;
+  --accent: #EBBCBA;
+  --accent-hover: #F6DAD9;
+  --on-accent: #191724;
+  --grid-dot: rgba(144, 140, 170, 0.16);
+  --grid-line: rgba(144, 140, 170, 0.07);
+  --snake: #9CCFD8;
+  --snake-head: #C4A7E7;
+  --fruit: #EB6F92;
+  --term-bg: #12101A;
+  --term-fg: #E0DEF4;
+  --shadow: 0, 0, 0;
+}
+:root[data-theme="tokyo-night-day"] {
+  --bg: #E1E2E7;
+  --ink: #343B58;
+  --ink-soft: #454C6E;
+  --muted: #545A7A;
+  --muted-mono: #50567A;
+  --nav: #454C6E;
+  --line: #CDD0DA;
+  --line-strong: #B4B8CA;
+  --chip: #D4D6DE;
+  --accent: #2550B8;
+  --accent-hover: #1A3C91;
+  --on-accent: #E1E2E7;
+  --grid-dot: rgba(132, 140, 181, 0.26);
+  --grid-line: rgba(132, 140, 181, 0.13);
+  --snake: #587539;
+  --snake-head: #3F5626;
+  --fruit: #D6175A;
+  --term-bg: #1A1B26;
+  --term-fg: #C0CAF5;
+  --shadow: 52, 59, 88;
+}
+:root[data-theme="tokyo-night"] {
+  --bg: #1A1B26;
+  --ink: #C0CAF5;
+  --ink-soft: #A9B1D6;
+  --muted: #9AA5CE;
+  --muted-mono: #868DB8;
+  --nav: #A9B1D6;
+  --line: #292E42;
+  --line-strong: #3B4261;
+  --chip: #24283B;
+  --accent: #7AA2F7;
+  --accent-hover: #A3BEFA;
+  --on-accent: #1A1B26;
+  --grid-dot: rgba(115, 122, 162, 0.16);
+  --grid-line: rgba(115, 122, 162, 0.07);
+  --snake: #9ECE6A;
+  --snake-head: #73DACA;
+  --fruit: #F7768E;
+  --term-bg: #16161E;
+  --term-fg: #C0CAF5;
+  --shadow: 0, 0, 0;
 }
 
 :root { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-mode="dark"] { color-scheme: dark; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -129,9 +355,25 @@ h1, h2, h3, p { margin: 0; }
 }
 .theme-toggle:hover { color: var(--accent); background: var(--chip); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-picker-btn {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nav);
+  cursor: pointer;
+}
+/* the picker lives in the command palette, so it needs JS (same test as .palette-btn) */
+:root[data-kbd] .theme-picker-btn { display: inline-grid; }
+.theme-picker-btn:hover { color: var(--accent); background: var(--chip); }
+.theme-picker-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .theme-toggle .icon-sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-mode="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-mode="dark"] .theme-toggle .icon-moon { display: none; }
 
 .header-tools { display: flex; align-items: center; gap: 4px; }
 .mobile-menu { display: none; }
@@ -158,7 +400,7 @@ h1, h2, h3, p { margin: 0; }
   padding: 4px 20px 12px;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 18px 30px -18px rgba(42, 31, 26, 0.35);
+  box-shadow: 0 18px 30px -18px rgba(var(--shadow), 0.35);
 }
 .menu-panel[hidden] { display: none; }
 .menu-panel ul { margin: 0; padding: 0; list-style: none; }
@@ -228,10 +470,10 @@ kbd {
   justify-content: center;
   align-items: flex-start;
   padding: 14vh 16px 16px;
-  background: rgba(42, 31, 26, 0.32);
+  background: rgba(var(--shadow), 0.32);
   backdrop-filter: blur(3px);
 }
-:root[data-theme="dark"] .palette-backdrop { background: rgba(0, 0, 0, 0.5); }
+:root[data-mode="dark"] .palette-backdrop { background: rgba(0, 0, 0, 0.5); }
 .palette {
   width: 100%;
   max-width: 560px;
@@ -239,7 +481,7 @@ kbd {
   border: 1px solid var(--line-strong);
   border-radius: 14px;
   background: var(--bg);
-  box-shadow: 0 24px 60px rgba(42, 31, 26, 0.25);
+  box-shadow: 0 24px 60px rgba(var(--shadow), 0.25);
 }
 .palette-input-row {
   display: flex;
@@ -287,6 +529,24 @@ kbd {
   cursor: pointer;
 }
 .palette-option.is-active { background: var(--chip); color: var(--accent); }
+.palette-label { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+/* theme picker: [background, text, accent] dots */
+.theme-swatch {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+}
+.theme-swatch > span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.3);
+}
+.theme-swatch > span + span { margin-left: -3px; }
+.palette-check { flex: none; color: var(--accent); }
 .palette-hint {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -637,6 +897,10 @@ a.btw:hover { text-decoration: underline; }
   .site-header > .site-nav { display: none; }
   .mobile-menu { display: block; }
   .theme-toggle { margin-right: 0; }
+  /* four header icons: slightly narrower so the name still fits on one line */
+  .header-tools { gap: 0; }
+  .header-tools .icon-btn,
+  :root[data-kbd="touch"] .palette-btn { width: 40px; min-width: 40px; }
 
   .hero { padding: 48px 0 40px; }
   .lead { font-size: 17px; }

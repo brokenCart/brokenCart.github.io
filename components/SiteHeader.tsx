@@ -1,6 +1,7 @@
 import Link from "next/link";
 import MobileMenu from "@/components/MobileMenu";
 import PaletteButton from "@/components/PaletteButton";
+import ThemePickerButton from "@/components/ThemePickerButton";
 import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/content/site";
 
@@ -27,6 +28,7 @@ export default function SiteHeader() {
       </nav>
       <div className="header-tools">
         <PaletteButton />
+        <ThemePickerButton />
         <ThemeToggle />
         <MobileMenu items={nav} />
       </div>

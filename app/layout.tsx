@@ -1,9 +1,10 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import CircuitBackground from "@/components/CircuitBackground";
 import CommandPalette from "@/components/CommandPalette";
 import { site } from "@/content/site";
 import { getPublishedPosts } from "@/lib/posts";
+import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
 const display = Fraunces({ subsets: ["latin"], weight: ["400", "600"], display: "block", variable: "--font-display" });
@@ -17,18 +18,12 @@ export const metadata: Metadata = {
   openGraph: { title: site.name, description: site.description, type: "website", url: site.url },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6EFE4" },
-    { media: "(prefers-color-scheme: dark)", color: "#1C1512" },
-  ],
-};
-
 // Runs before first paint:
-// - theme: the saved choice, else the OS preference
+// - theme: the saved choice, else the default for the OS light/dark preference
+//   (also sets the browser's theme-color to the theme's background)
 // - data-kbd: which shortcut hint the command palette button shows
 //   ("touch" for phones/tablets, "mac" for Apple keyboards, "other" otherwise)
-const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t}catch(e){d.dataset.theme="light"}try{var touch=window.matchMedia("(hover: none) and (pointer: coarse)").matches;var ua=navigator.userAgentData;var p=(ua&&ua.platform)||navigator.userAgent||"";d.dataset.kbd=touch?"touch":(/mac|iphone|ipad/i.test(p)?"mac":"other")}catch(e){d.dataset.kbd="other"}})();`;
+const themeScript = `(function(){var d=document.documentElement;try{${themeBootScript()}}catch(e){d.dataset.theme="parchment";d.dataset.mode="light"}try{var touch=window.matchMedia("(hover: none) and (pointer: coarse)").matches;var ua=navigator.userAgentData;var p=(ua&&ua.platform)||navigator.userAgent||"";d.dataset.kbd=touch?"touch":(/mac|iphone|ipad/i.test(p)?"mac":"other")}catch(e){d.dataset.kbd="other"}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const posts = getPublishedPosts().map(({ slug, title }) => ({ slug, title }));
@@ -40,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        <meta name="theme-color" content="#F6EFE4" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
