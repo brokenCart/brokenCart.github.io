@@ -762,6 +762,9 @@ a.btw:hover { text-decoration: underline; }
   line-height: 1.15;
 }
 .post .meta { margin-top: 12px; }
+/* project pages reuse the post layout, with tags and a source link under the year */
+.project-tags { margin-top: 16px; }
+.project-links { margin-top: 20px; font-size: 16px; }
 .post-content { margin-top: 40px; font-size: 18px; line-height: 1.75; color: var(--ink-soft); }
 .post-content > * { margin: 0; }
 .post-content > * + * { margin-top: 1.1em; }

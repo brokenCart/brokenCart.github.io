@@ -13,7 +13,7 @@ export default function ProjectList({ projects, more }: Props) {
       {projects.map((p) => (
         <article key={p.name} className="row project-row">
           <p className="meta">{p.year}</p>
-          <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
+          <h3><Link href={`/projects/${p.slug}/`}>{p.name}</Link></h3>
           <p className="desc">{p.description}</p>
           <ul className="tags">
             {p.tags.map((t) => (

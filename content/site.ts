@@ -66,21 +66,27 @@ export const volunteering: TimelineEntry[] = [
 // "All projects" link to /projects appears. Keep the list newest first.
 export const HOME_PROJECTS_LIMIT = 3;
 
+// Each project gets its own page at /projects/<slug>/. The short description
+// shows in the list; the full write-up lives in content/projects/<slug>.md
+// (if that file is missing, the page falls back to the short description).
 export type Project = {
+  slug: string;
   year: string;
   name: string;
   description: string;
   tags: string[];
-  href?: string;
+  /** Source code link, shown on the project's page. */
+  repo?: string;
 };
 
 export const projects: Project[] = [
   {
+    slug: "coding-agent",
     year: "2026",
     name: "coding-agent",
     description:
       "A toy terminal coding agent for Python. Give it a task in plain English and it uses an LLM (via OpenRouter) to explore, read, write and run files inside a sandboxed folder, looping on tool calls until it has an answer.",
     tags: ["Python", "LLM agents", "OpenRouter"],
-    href: "https://github.com/brokenCart/coding-agent",
+    repo: "https://github.com/brokenCart/coding-agent",
   },
 ];
