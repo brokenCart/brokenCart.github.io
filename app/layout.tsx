@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import CircuitBackground from "@/components/CircuitBackground";
 import CommandPalette from "@/components/CommandPalette";
 import { site } from "@/content/site";
@@ -9,7 +10,16 @@ import "./globals.css";
 
 const display = Fraunces({ subsets: ["latin"], weight: ["400", "600"], display: "block", variable: "--font-display" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "block", variable: "--font-body" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "block", variable: "--font-mono" });
+// Iosevka isn't on Google Fonts, so it's served from app/fonts: the latin
+// files from @fontsource/iosevka, cut down to the characters the site uses.
+const mono = localFont({
+  src: [
+    { path: "./fonts/iosevka-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/iosevka-500.woff2", weight: "500", style: "normal" },
+  ],
+  display: "block",
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
