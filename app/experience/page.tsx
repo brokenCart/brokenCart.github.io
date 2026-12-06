@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import CdLinks from "@/components/CdLinks";
 import SiteHeader from "@/components/SiteHeader";
 import Timeline from "@/components/Timeline";
 import { experience, volunteering } from "@/content/site";
@@ -13,7 +13,7 @@ export default function ExperiencePage() {
       <SiteHeader />
       <main>
         <div className="history-head">
-          <Link className="post-back mono-link" href="/">cd ~</Link>
+          <CdLinks to={[{ path: "~", href: "/" }]} />
           <h1>Full Experience History</h1>
         </div>
 

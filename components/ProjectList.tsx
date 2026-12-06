@@ -25,7 +25,7 @@ export default function ProjectList({ projects, more }: Props) {
       {more && (
         <div className="rows-more">
           <span className="rows-tail" aria-hidden="true" />
-          <Link href={more.href}>{more.label}</Link>
+          <Link className="mono-link" href={more.href}>{more.label}</Link>
         </div>
       )}
     </div>

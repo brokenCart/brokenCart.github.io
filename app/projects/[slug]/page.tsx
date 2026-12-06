@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import CdLinks from "@/components/CdLinks";
 import SiteHeader from "@/components/SiteHeader";
 import { projects } from "@/content/site";
 import { getProject } from "@/lib/projects";
@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <SiteHeader />
       <article className="post">
-        <Link className="post-back" href="/projects/">← All Projects</Link>
+        <CdLinks to={[{ path: "~", href: "/" }, { path: "~/projects", href: "/projects/" }]} />
         <h1>{project.name}</h1>
         <p className="meta">{project.year}</p>
         <ul className="tags project-tags">
@@ -39,7 +39,9 @@ export default async function ProjectPage({ params }: Props) {
         </ul>
         {project.repo && (
           <p className="project-links">
-            <a href={project.repo}>View source on GitHub →</a>
+            <a className="mono-link" href={project.repo}>
+              open {project.repo.replace(/^https?:\/\//, "")} ↗
+            </a>
           </p>
         )}
         <div className="post-content" dangerouslySetInnerHTML={{ __html: project.html }} />

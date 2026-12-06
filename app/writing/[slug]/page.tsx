@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import CdLinks from "@/components/CdLinks";
 import SiteHeader from "@/components/SiteHeader";
 import { formatDate, getAllPosts, getPost } from "@/lib/posts";
 
@@ -31,7 +31,7 @@ export default async function PostPage({ params }: Props) {
     <>
       <SiteHeader />
       <article className="post">
-        <Link className="post-back" href="/#writing">← All Writing</Link>
+        <CdLinks to={[{ path: "~", href: "/" }, { path: "~/writing", href: "/#writing" }]} />
         <h1>{post.title}</h1>
         <p className="meta">
           {formatDate(post.date)}

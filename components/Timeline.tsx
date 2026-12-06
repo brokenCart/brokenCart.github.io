@@ -23,7 +23,7 @@ export default function Timeline({ items, more }: Props) {
       {more && (
         <div className="timeline-more">
           <span className="timeline-tail" aria-hidden="true" />
-          <Link href={more.href}>{more.label}</Link>
+          <Link className="mono-link" href={more.href}>{more.label}</Link>
         </div>
       )}
     </div>

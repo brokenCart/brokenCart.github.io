@@ -22,7 +22,7 @@ export default function Home() {
           <h2>Experience</h2>
           <Timeline
             items={experience.slice(0, HOME_TIMELINE_LIMIT)}
-            more={experience.length > HOME_TIMELINE_LIMIT ? { href: "/experience/", label: "Full Experience History →" } : undefined}
+            more={experience.length > HOME_TIMELINE_LIMIT ? { href: "/experience/", label: "cd ~/experience" } : undefined}
           />
         </section>
 
@@ -31,7 +31,7 @@ export default function Home() {
           <p className="section-intro">Small things I&apos;ve worked on while learning.</p>
           <ProjectList
             projects={projects.slice(0, HOME_PROJECTS_LIMIT)}
-            more={projects.length > HOME_PROJECTS_LIMIT ? { href: "/projects/", label: "All Projects →" } : undefined}
+            more={projects.length > HOME_PROJECTS_LIMIT ? { href: "/projects/", label: "cd ~/projects" } : undefined}
           />
         </section>
 
@@ -63,7 +63,7 @@ export default function Home() {
             items={volunteering.slice(0, HOME_TIMELINE_LIMIT)}
             more={
               volunteering.length > HOME_TIMELINE_LIMIT
-                ? { href: "/experience/#volunteering", label: "Full Volunteering History →" }
+                ? { href: "/experience/#volunteering", label: "cd ~/experience#volunteering" }
                 : undefined
             }
           />

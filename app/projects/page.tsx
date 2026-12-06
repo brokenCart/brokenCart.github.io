@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import ProjectList from "@/components/ProjectList";
+import CdLinks from "@/components/CdLinks";
 import SiteHeader from "@/components/SiteHeader";
 import { projects } from "@/content/site";
 
@@ -13,7 +13,7 @@ export default function ProjectsPage() {
       <SiteHeader />
       <main>
         <div className="history-head">
-          <Link className="post-back mono-link" href="/">cd ~</Link>
+          <CdLinks to={[{ path: "~", href: "/" }]} />
           <h1>All Projects</h1>
         </div>
         <section className="section section-first">
