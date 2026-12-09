@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CommandPalette
           posts={posts}
           email={site.email}
-          links={{ github: site.links.github, linkedin: site.links.linkedin, dotfiles: site.links.dotfiles }}
+          links={{ github: site.links.github, linkedin: site.links.linkedin, fedora: site.links.fedora }}
         />
       </body>
     </html>

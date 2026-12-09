@@ -13,7 +13,7 @@ import {
 } from "@/lib/theme";
 
 type PostItem = { slug: string; title: string };
-type Links = { github: string; linkedin: string; dotfiles: string };
+type Links = { github: string; linkedin: string; fedora: string };
 
 type Command = {
   id: string;
@@ -222,12 +222,12 @@ export default function CommandPalette({
         run: () => { window.open(links.linkedin, "_blank", "noopener"); },
       },
       {
-        id: "dotfiles",
+        id: "fedora",
         group: "Links",
-        label: "Dotfiles",
-        hint: "i use arch btw",
-        keywords: "arch hyprland linux rice config",
-        run: () => { window.open(links.dotfiles, "_blank", "noopener"); },
+        label: "Fedora",
+        hint: "i use fedora btw",
+        keywords: "fedora linux neckbeard mlady hat",
+        run: () => { window.open(links.fedora, "_blank", "noopener"); },
       },
     ],
     [posts, email, links, goToSection, router, close, themeId, showThemePicker],
