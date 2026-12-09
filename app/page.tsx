@@ -88,7 +88,7 @@ export default function Home() {
             {site.name}
           </Link>
           <span className="btw" aria-hidden="true"> · </span>
-          <a className="btw" href={site.links.fedora}>i use fedora btw</a>
+          <a className="btw" href={site.links.ubuntu}>i use ubuntu btw</a>
         </p>
       </footer>
     </>

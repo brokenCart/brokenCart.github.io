@@ -12,7 +12,7 @@ export const site = {
   links: {
     github: "https://github.com/brokenCart",
     linkedin: "https://www.linkedin.com/in/yatharth-gpta",
-    fedora: "https://knowyourmeme.com/memes/neckbeard",
+    ubuntu: "https://www.reddit.com/r/linuxmemes/search/?q=ubuntu&restrict_sr=1&sort=top&t=all",
     // Put your résumé at public/resume.pdf and set this to "/resume.pdf".
     resume: "" as string,
   },
