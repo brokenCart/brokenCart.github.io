@@ -81,6 +81,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "shade",
+    year: "2026",
+    name: "shade",
+    description:
+      "A daily color-clue game for Reddit, vibecoded for the Game of the Day Hackathon 2026. Players guess a secret color from yesterday's winning clue, then write and vote on clues for tomorrow's puzzle.",
+    tags: ["TypeScript", "Devvit", "Redis", "Vibecoded"],
+    repo: "https://github.com/brokenCart/shade",
+  },
+  {
+    slug: "bosm-2026",
+    year: "2026",
+    name: "BOSM 2026 backend",
+    description:
+      "The backend for BOSM, BITS Pilani's annual inter-college sports fest: team registration and online payments, department portals, ticket and merch sales, and the fest app. The fest made over ₹1 crore in revenue through it.",
+    tags: ["Python", "Django REST Framework", "Celery", "Payments", "SSE"],
+  },
+  {
     slug: "coding-agent",
     year: "2026",
     name: "coding-agent",
