@@ -86,7 +86,7 @@ export const projects: Project[] = [
     name: "shade",
     description:
       "A daily color-clue game for Reddit, vibecoded for the Game of the Day Hackathon 2026. Players guess a secret color from yesterday's winning clue, then write and vote on clues for tomorrow's puzzle.",
-    tags: ["TypeScript", "Devvit", "Redis", "Vibecoded"],
+    tags: ["TypeScript", "Devvit", "Redis"],
     repo: "https://github.com/brokenCart/shade",
   },
   {
@@ -95,7 +95,7 @@ export const projects: Project[] = [
     name: "BOSM 2026 backend",
     description:
       "The backend for BOSM, BITS Pilani's annual inter-college sports fest: team registration and online payments, department portals, ticket and merch sales, and the fest app. The fest made over ₹1 crore in revenue through it.",
-    tags: ["Python", "Django REST Framework", "Celery", "Payments", "SSE"],
+    tags: ["Python", "Django", "Celery", "PostgreSQL"],
   },
   {
     slug: "coding-agent",
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     name: "coding-agent",
     description:
       "A toy terminal coding agent for Python. Give it a task in plain English and it uses an LLM (via OpenRouter) to explore, read, write and run files inside a sandboxed folder, looping on tool calls until it has an answer.",
-    tags: ["Python", "LLM agents", "OpenRouter"],
+    tags: ["Python", "OpenRouter"],
     repo: "https://github.com/brokenCart/coding-agent",
   },
 ];

@@ -20,4 +20,5 @@ python main.py --verbose "Run the tests and fix any failures"
 
 ## Built with
 
-Python 3.14, [uv](https://docs.astral.sh/uv/) for dependencies, and the OpenRouter API for model access.
+- **Language:** Python 3.14
+- **Model access:** the [OpenRouter](https://openrouter.ai/) API, through the OpenAI Python SDK

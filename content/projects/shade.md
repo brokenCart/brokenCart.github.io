@@ -18,4 +18,7 @@ Each day has one secret color on a 30 × 12 OKLCH grid. You read the clue a play
 
 ## Built with
 
-TypeScript on Reddit's Devvit Web platform, Redis for all game state, and Vite for the client.
+- **Platform:** Reddit's Devvit Web
+- **Client:** TypeScript, React and Tailwind CSS
+- **Server:** TypeScript with Hono, and Redis for all game state
+- **Tests:** Vitest
