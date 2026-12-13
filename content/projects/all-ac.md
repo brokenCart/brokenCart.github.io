@@ -13,7 +13,7 @@ Sheet-specific trackers make you tick the same "Two Sum" in every sheet that has
 - **Quick logging:** search by name or number, or paste a problem link from LeetCode, Codeforces, GeeksforGeeks, AtCoder, CodeChef or CSES. A link that isn't on any sheet is still logged as an extra solve.
 - **Revision:** mark a shaky solve and it comes back after 3, 7 and 21 days. Mark it revised and it moves to the next interval; after the third it leaves the queue.
 - **Log:** a day-by-day history of solves and revisions, with export and import as JSON, and a reset for one sheet or everything.
-- **Optional accounts:** progress lives in the browser by default. Signing in (GitHub or email) keeps a copy in Supabase so it follows you across devices. The first sign-in on a device merges that device's progress into the account; after that the newer copy wins. Row level security keeps each user's progress private.
+- **Optional accounts:** progress lives in the browser by default. Signing in (GitHub or email) keeps a copy in Supabase so it follows you across devices. Changes are pushed a moment after they happen, and the account is checked on sign-in and whenever the tab regains focus. The two copies are merged problem by problem, with the later change winning for each one: untick a problem on your laptop after ticking it on your phone and it ends up unticked, while problems ticked on different devices all land. Row level security keeps each user's progress private.
 
 ## Sheet data
 
