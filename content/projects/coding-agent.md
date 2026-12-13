@@ -1,4 +1,4 @@
-A lightweight, terminal-based coding assistant. You give it a task in plain English, and it uses an LLM (through [OpenRouter](https://openrouter.ai/)) to explore, read, write and run Python code inside a sandboxed working directory.
+A small terminal coding agent. You give it a task in plain English, and it uses an LLM (through [OpenRouter](https://openrouter.ai/)) to explore, read, write and run Python code inside a sandboxed working directory.
 
 > This is an experimental project with basic guardrails. Don't point it at production workloads or untrusted codebases.
 
@@ -13,10 +13,10 @@ python main.py --verbose "Run the tests and fix any failures"
 
 ## Guardrails
 
-- **Path sandboxing**: every file operation is checked against the working directory, so the agent can't read or write outside it.
-- **Execution limits**: scripts run in a separate subprocess with a timeout (30 seconds by default), so a runaway script can't hang the agent.
-- **Read limits**: files are cut off at 10,000 characters, so one huge file doesn't flood the model's context.
-- **Verbose mode**: `--verbose` prints every tool call, its arguments and output, and token usage, which makes it easy to see what the agent is actually doing.
+- **Path sandboxing:** every file operation is checked against the working directory, so the agent can't read or write outside it.
+- **Execution limits:** scripts run in a separate subprocess with a timeout (30 seconds by default), so a runaway script can't hang the agent.
+- **Read limits:** files are cut off at 10,000 characters, so one huge file doesn't flood the model's context.
+- **Verbose mode:** `--verbose` prints every tool call with its arguments and output, plus token usage, so you can follow each step the agent takes.
 
 ## Built with
 
