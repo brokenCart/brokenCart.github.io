@@ -38,11 +38,13 @@ export default async function ProjectPage({ params }: Props) {
             <li key={t}>{t}</li>
           ))}
         </ul>
-        {project.repo && (
+        {(project.live || project.repo) && (
           <p className="project-links">
-            <a className="mono-link" href={project.repo}>
-              open {project.repo.replace(/^https?:\/\//, "")}{"\u00a0↗"}
-            </a>
+            {[project.live, project.repo].filter(Boolean).map((href) => (
+              <a key={href} className="mono-link" href={href}>
+                open {href!.replace(/^https?:\/\//, "")}{"\u00a0↗"}
+              </a>
+            ))}
           </p>
         )}
         <PostContent html={project.html} />

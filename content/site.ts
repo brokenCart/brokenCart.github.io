@@ -77,9 +77,21 @@ export type Project = {
   tags: string[];
   /** Source code link, shown on the project's page. */
   repo?: string;
+  /** Live site link, shown on the project's page. */
+  live?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "all-ac",
+    year: "2026",
+    name: "all ac",
+    description:
+      "A tracker for DSA problems solved across sheets and platforms. Problems are the unit and sheets are views, so a problem ticked once counts in every sheet that lists it.",
+    tags: ["TypeScript", "Next.js", "Supabase"],
+    repo: "https://github.com/brokenCart/all-ac",
+    live: "https://all-ac.vercel.app",
+  },
   {
     slug: "shade",
     year: "2026",
