@@ -85,7 +85,7 @@ export const projects: Project[] = [
   {
     slug: "all-ac",
     year: "2026",
-    name: "all ac",
+    name: "all-AC",
     description:
       "A tracker for DSA problems solved across sheets and platforms. Problems are the unit and sheets are views, so a problem ticked once counts in every sheet that lists it.",
     tags: ["TypeScript", "Next.js", "Supabase"],

@@ -4,7 +4,7 @@ A tracker for DSA problems solved across sheets and platforms. The name comes fr
 
 ## Why
 
-Sheet-specific trackers make you tick the same "Two Sum" in every sheet that has it. In all ac, problems are the unit and sheets are views: each problem gets a canonical key from its practice link (`leetcode:two-sum`, `codeforces:1352C`, …), so you tick it once and it counts in every sheet that lists it.
+Sheet-specific trackers make you tick the same "Two Sum" in every sheet that has it. In all-AC, problems are the unit and sheets are views: each problem gets a canonical key from its practice link (`leetcode:two-sum`, `codeforces:1352C`, …), so you tick it once and it counts in every sheet that lists it.
 
 ## What it does
 
