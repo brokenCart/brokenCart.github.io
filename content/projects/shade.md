@@ -1,6 +1,6 @@
 A daily color-clue game for Reddit, built on Devvit Web for the [Game of the Day Hackathon 2026](https://devpost.com/software/shade-v13ohf).
 
-> This one was vibecoded: I came up with the game, and an AI coding agent wrote most of the code.
+> “This one was vibecoded: I came up with the game, and an AI coding agent wrote most of the code.”
 
 ## How it plays
 

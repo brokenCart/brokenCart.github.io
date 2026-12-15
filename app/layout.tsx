@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Courier_Prime, Tinos } from "next/font/google";
+import { Tinos } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const display = Courier_Prime({ subsets: ["latin"], weight: ["700"], display: "swap", variable: "--font-display" });
 const body = Tinos({
   subsets: ["latin"],
   weight: ["400", "700"],
@@ -30,7 +29,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={body.variable}>
       <body>
         {children}
         <footer className="site-footer">
