@@ -105,7 +105,7 @@ export const projects: Project[] = [
     slug: "bosm-2026",
     pinned: true,
     year: "2026",
-    name: "BOSM 2026 backend",
+    name: "BOSM 2026",
     description:
       "The backend for BOSM, BITS Pilani's annual inter-college sports fest: team registration and online payments, department portals, ticket and merch sales, and the fest app. The fest made over ₹1 crore in revenue through it.",
     tags: ["Python", "Django", "Celery", "PostgreSQL"],
