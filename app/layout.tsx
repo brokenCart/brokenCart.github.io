@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Jersey_10, Tinos } from "next/font/google";
+import { Courier_Prime, Tinos } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const display = Jersey_10({ subsets: ["latin"], weight: ["400"], display: "swap", variable: "--font-display" });
+const display = Courier_Prime({ subsets: ["latin"], weight: ["700"], display: "swap", variable: "--font-display" });
 const body = Tinos({
   subsets: ["latin"],
   weight: ["400", "700"],

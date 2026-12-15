@@ -17,7 +17,7 @@
   --etch-light: #f4f4f4;
   --field: #fff;
 
-  --label: 180px;  /* left column of every row */
+  --label: 11.25rem; /* left column of every row */
   --gap: 2rem;
 }
 @media (prefers-color-scheme: dark) {
@@ -65,12 +65,13 @@ ul, ol { padding: 0; list-style: none; }
 
 h1, h2 {
   font-family: var(--display);
-  font-weight: 400;
-  line-height: 0.9;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
-h1 { font-size: clamp(3.5rem, 12vw, 5.5rem); }
-h2 { font-size: 2.375rem; }
+h1 { font-size: clamp(2.125rem, 10.5vw, 4.25rem); }
+h2 { font-size: 1.625rem; }
 h3 { font-size: inherit; font-weight: 700; }
 p { max-width: 68ch; text-wrap: pretty; }
 
@@ -78,14 +79,6 @@ p { max-width: 68ch; text-wrap: pretty; }
 p + .note { margin-top: 0.25rem; }
 
 /* ---------- Home ---------- */
-.intro {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: var(--gap);
-  align-items: start;
-}
-.cat { display: block; image-rendering: pixelated; }
-.intro h1 { margin: -0.1em 0 1rem; }
 .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1rem; }
 
 section { margin-top: 3.5rem; }
@@ -147,7 +140,6 @@ h1 + p { margin-top: 1rem; }
 /* ---------- Phones ---------- */
 @media (max-width: 40rem) {
   body { padding: 1.5rem 1.25rem 1.5rem; font-size: 1.125rem; }
-  .intro { grid-template-columns: 1fr; gap: 1.25rem; }
   .row { grid-template-columns: 1fr; }
   .facts { --label: 5.5rem; column-gap: 1rem; }
   .links a, .breadcrumb a { display: inline-block; padding-block: 0.5rem; }

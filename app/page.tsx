@@ -8,21 +8,17 @@ export default function Home() {
 
   return (
     <main>
-      <header className="intro">
-        {/* 90px pixel art shown at exactly 2x, so every pixel stays square */}
-        <img className="cat" src="/cat.png" width={180} height={180} alt="Pixel art of a red cat with hearts in its eyes" />
-        <div>
-          <h1>{site.name}</h1>
-          <p>
-            {site.greeting} {site.intro}
-          </p>
-          <ul className="links">
-            <li><a href={`mailto:${site.email}`}>Email</a></li>
-            <li><a href={site.links.github} rel="me">GitHub</a></li>
-            <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li>
-            {site.links.resume && <li><a href={site.links.resume}>Résumé</a></li>}
-          </ul>
-        </div>
+      <header>
+        <h1>{site.name}</h1>
+        <p>
+          {site.greeting} {site.intro}
+        </p>
+        <ul className="links">
+          <li><a href={`mailto:${site.email}`}>Email</a></li>
+          <li><a href={site.links.github} rel="me">GitHub</a></li>
+          <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li>
+          {site.links.resume && <li><a href={site.links.resume}>Résumé</a></li>}
+        </ul>
       </header>
 
       <section id="projects">
