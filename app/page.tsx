@@ -28,7 +28,7 @@ export default function Home() {
         <ProjectList projects={pinned} />
         {pinned.length < projects.length && (
           <p className="more">
-            <Link href="/projects/">All {projects.length} projects</Link>
+            <Link href="/projects/">All projects</Link>
           </p>
         )}
       </section>

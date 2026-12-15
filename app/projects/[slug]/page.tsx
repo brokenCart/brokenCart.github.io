@@ -31,8 +31,6 @@ export default async function ProjectPage({ params }: Props) {
       <dl className="facts">
         <dt>Year</dt>
         <dd>{project.year}</dd>
-        <dt>Built with</dt>
-        <dd>{project.tags.join(", ")}</dd>
         {project.live && (
           <>
             <dt>Live site</dt>
