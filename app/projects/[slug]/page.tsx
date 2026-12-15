@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import CdLinks from "@/components/CdLinks";
-import PostContent from "@/components/PostContent";
-import SiteHeader from "@/components/SiteHeader";
+import Breadcrumb from "@/components/Breadcrumb";
 import { projects } from "@/content/site";
 import { getProject } from "@/lib/projects";
 
@@ -27,28 +25,32 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   return (
-    <>
-      <SiteHeader />
-      <article className="post">
-        <CdLinks to={[{ path: "~", href: "/" }, { path: "~/projects", href: "/projects/" }]} />
-        <h1>{project.name}</h1>
-        <p className="meta">{project.year}</p>
-        <ul className="tags project-tags">
-          {project.tags.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-        {(project.live || project.repo) && (
-          <p className="project-links">
-            {[project.live, project.repo].filter(Boolean).map((href) => (
-              <a key={href} className="mono-link" href={href}>
-                open {href!.replace(/^https?:\/\//, "")}{"\u00a0↗"}
-              </a>
-            ))}
-          </p>
+    <main>
+      <Breadcrumb section={{ href: "/#projects", label: "Projects" }} />
+      <h1>{project.name}</h1>
+      <dl className="facts">
+        <dt>Year</dt>
+        <dd>{project.year}</dd>
+        <dt>Built with</dt>
+        <dd>{project.tags.join(", ")}</dd>
+        {project.live && (
+          <>
+            <dt>Live site</dt>
+            <dd><a href={project.live}>{bareUrl(project.live)}</a></dd>
+          </>
         )}
-        <PostContent html={project.html} />
-      </article>
-    </>
+        {project.repo && (
+          <>
+            <dt>Source</dt>
+            <dd><a href={project.repo}>{bareUrl(project.repo)}</a></dd>
+          </>
+        )}
+      </dl>
+      <article className="prose" dangerouslySetInnerHTML={{ __html: project.html }} />
+    </main>
   );
+}
+
+function bareUrl(url: string) {
+  return url.replace(/^https?:\/\//, "");
 }

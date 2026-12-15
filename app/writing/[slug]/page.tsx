@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import CdLinks from "@/components/CdLinks";
-import PostContent from "@/components/PostContent";
-import SiteHeader from "@/components/SiteHeader";
+import Breadcrumb from "@/components/Breadcrumb";
 import { formatDate, getAllPosts, getPost } from "@/lib/posts";
 
 export const dynamicParams = false;
@@ -29,17 +27,14 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <>
-      <SiteHeader />
-      <article className="post">
-        <CdLinks to={[{ path: "~", href: "/" }, { path: "~/writing", href: "/#writing" }]} />
-        <h1>{post.title}</h1>
-        <p className="meta">
-          {formatDate(post.date)}
-          {post.tag ? ` · ${post.tag}` : ""}
-        </p>
-        <PostContent html={post.html} />
-      </article>
-    </>
+    <main>
+      <Breadcrumb section={post.draft ? undefined : { href: "/#writing", label: "Writing" }} />
+      <h1>{post.title}</h1>
+      <p className="note">
+        {formatDate(post.date)}
+        {post.tag ? `, ${post.tag}` : ""}
+      </p>
+      <article className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+    </main>
   );
 }

@@ -1,96 +1,83 @@
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
 import Timeline from "@/components/Timeline";
-import ProjectList from "@/components/ProjectList";
-import { HOME_PROJECTS_LIMIT, HOME_TIMELINE_LIMIT, experience, projects, site, volunteering } from "@/content/site";
+import { experience, projects, site, volunteering } from "@/content/site";
 import { formatDate, getPublishedPosts } from "@/lib/posts";
 
 export default function Home() {
   const posts = getPublishedPosts();
 
   return (
-    <>
-      <SiteHeader />
-
-      <main>
-        <section id="top" className="hero">
-          <h1>{site.greeting}</h1>
-          <p className="lead">{site.intro}</p>
-        </section>
-
-        <section id="experience" className="section section-first">
-          <h2>Experience</h2>
-          <Timeline
-            items={experience.slice(0, HOME_TIMELINE_LIMIT)}
-            more={experience.length > HOME_TIMELINE_LIMIT ? { href: "/experience/", label: "cd ~/experience" } : undefined}
-          />
-        </section>
-
-        <section id="projects" className="section">
-          <h2>Projects</h2>
-          <p className="section-intro">Small things I&apos;ve worked on while learning.</p>
-          <ProjectList
-            projects={projects.slice(0, HOME_PROJECTS_LIMIT)}
-            more={projects.length > HOME_PROJECTS_LIMIT ? { href: "/projects/", label: "cd ~/projects" } : undefined}
-          />
-        </section>
-
-        <section id="writing" className="section">
-          <h2>Writing</h2>
-          <p className="section-intro">
-            Notes from what I&apos;m learning, experiences, and things I figured out along the way.
+    <main>
+      <header className="intro">
+        {/* 90px pixel art shown at exactly 2x, so every pixel stays square */}
+        <img className="cat" src="/cat.png" width={180} height={180} alt="Pixel art of a red cat with hearts in its eyes" />
+        <div>
+          <h1>{site.name}</h1>
+          <p>
+            {site.greeting} {site.intro}
           </p>
-          <div className="rows">
-            {posts.length === 0 ? (
-              <p className="row empty">Empty for now. Check back later.</p>
-            ) : (
-              posts.map((post) => (
-                <Link key={post.slug} className="row post-link" href={`/writing/${post.slug}/`}>
-                  <span className="row-label">{formatDate(post.date)}</span>
-                  <span className="row-body post-line">
-                    <span className="post-title">{post.title}</span>
-                    {post.tag && <span className="tag">{post.tag}</span>}
-                  </span>
-                </Link>
-              ))
-            )}
-          </div>
-        </section>
+          <ul className="links">
+            <li><a href={`mailto:${site.email}`}>Email</a></li>
+            <li><a href={site.links.github} rel="me">GitHub</a></li>
+            <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li>
+            {site.links.resume && <li><a href={site.links.resume}>Résumé</a></li>}
+          </ul>
+        </div>
+      </header>
 
-        <section id="volunteering" className="section">
-          <h2>Volunteering</h2>
-          <Timeline
-            items={volunteering.slice(0, HOME_TIMELINE_LIMIT)}
-            more={
-              volunteering.length > HOME_TIMELINE_LIMIT
-                ? { href: "/experience/#volunteering", label: "cd ~/experience#volunteering" }
-                : undefined
-            }
-          />
-        </section>
+      <section id="projects">
+        <h2>Projects</h2>
+        <ul className="rows">
+          {projects.map((p) => (
+            <li key={p.slug} className="row">
+              <h3 className="row-label">
+                <Link href={`/projects/${p.slug}/`}>{p.name}</Link>
+              </h3>
+              <div>
+                <p>{p.description}</p>
+                <p className="note">
+                  {p.year}, {p.tags.join(", ")}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <section id="contact" className="section">
-          <h2>Contact</h2>
-          <p className="section-intro">Email is the easiest way to reach me.</p>
-          <div className="contact-links">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={site.links.github} rel="me">GitHub</a>
-            <a href={site.links.linkedin} rel="me">LinkedIn</a>
-            {site.links.resume && <a href={site.links.resume}>Résumé</a>}
-          </div>
-        </section>
-      </main>
+      <section id="experience">
+        <h2>Experience</h2>
+        <Timeline items={experience} />
+      </section>
 
-      <footer className="site-footer">
+      <section id="volunteering">
+        <h2>Volunteering</h2>
+        <Timeline items={volunteering} />
+      </section>
+
+      {/* Appears once there is a published post in content/writing */}
+      {posts.length > 0 && (
+        <section id="writing">
+          <h2>Writing</h2>
+          <ul className="rows">
+            {posts.map((post) => (
+              <li key={post.slug} className="row">
+                <p className="row-label">{formatDate(post.date)}</p>
+                <div>
+                  <h3><Link href={`/writing/${post.slug}/`}>{post.title}</Link></h3>
+                  {post.tag && <p className="note">{post.tag}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="contact">
+        <h2>Contact</h2>
         <p>
-          © {new Date().getFullYear()}{" "}
-          <Link className="btw" href="/snake/" title="Play Snake">
-            {site.name}
-          </Link>
-          <span className="btw" aria-hidden="true"> · </span>
-          <a className="btw" href={site.links.ubuntu}>i use ubuntu btw</a>
+          Email is the easiest way to reach me: <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
-      </footer>
-    </>
+      </section>
+    </main>
   );
 }

@@ -17,14 +17,14 @@ npm run build      # static site in ./out
 | Intro, links, experience, volunteering, projects | `content/site.ts` |
 | Project pages (long write-ups) | `content/projects/<slug>.md` |
 | Writing posts | `content/writing/*.md` |
-| Colours, spacing, fonts | `app/globals.css` (tokens at the top) |
-| Background effect | `components/CircuitBackground.tsx` |
+| Colours and spacing | `app/globals.css` (tokens at the top) |
+| Fonts | `app/layout.tsx` |
 
 ### Adding a post
 
 1. Copy `content/writing/example-post.md` to `content/writing/<slug>.md`.
 2. Set `title`, `date` (YYYY-MM-DD) and `tag` in the front matter.
-3. Remove `draft: true`. Drafts get a page but aren't listed on the home page.
+3. Remove `draft: true`. Drafts get a page but aren't listed on the home page. The Writing section shows up there once a post is published.
 
 ### Adding a project
 

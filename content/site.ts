@@ -12,24 +12,19 @@ export const site = {
   links: {
     github: "https://github.com/brokenCart",
     linkedin: "https://www.linkedin.com/in/yatharth-gpta",
-    ubuntu: "https://www.reddit.com/r/linuxmemes/search/?q=ubuntu&restrict_sr=1&sort=top&t=all",
     // Put your résumé at public/resume.pdf and set this to "/resume.pdf".
     resume: "" as string,
   },
 };
-
-// How many entries the home page shows per timeline. When a list is longer,
-// a "Full history" link to /experience appears. Keep lists newest first.
-export const HOME_TIMELINE_LIMIT = 3;
 
 export type TimelineEntry = {
   dates: string;
   title: string;
   org: string;
   description?: string;
-  current?: boolean;
 };
 
+// Newest first, in every list below.
 export const experience: TimelineEntry[] = [
   {
     dates: "Aug 2026 – Present",
@@ -37,13 +32,11 @@ export const experience: TimelineEntry[] = [
     org: "BITS Pilani Library",
     description:
       "Part of the student team maintaining and improving the BITS Pilani Library website.",
-    current: true,
   },
   {
     dates: "Feb 2026 – Present",
     title: "Back End Developer",
     org: "Students' Union Technical Team, BITS Pilani",
-    current: true,
   },
 ];
 
@@ -52,7 +45,6 @@ export const volunteering: TimelineEntry[] = [
     dates: "Jun 2026 – Present",
     title: "Project Co-Lead, Pilani Ki Pathshala",
     org: "Nirmaan Organization, BITS Pilani chapter",
-    current: true,
   },
   {
     dates: "Sep 2025 – Jun 2026",
@@ -61,10 +53,6 @@ export const volunteering: TimelineEntry[] = [
     description: "Taught underprivileged kids in Pilani, Rajasthan.",
   },
 ];
-
-// How many projects the home page shows. When there are more, an
-// "All projects" link to /projects appears. Keep the list newest first.
-export const HOME_PROJECTS_LIMIT = 3;
 
 // Each project gets its own page at /projects/<slug>/. The short description
 // shows in the list; the full write-up lives in content/projects/<slug>.md
