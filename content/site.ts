@@ -17,45 +17,53 @@ export const site = {
   },
 };
 
-export type TimelineEntry = {
-  dates: string;
+/** A month, as YYYY-MM. */
+type Month = `${number}-${number}`;
+
+// The home page shows current roles. Give a role an `end` when it finishes and
+// it moves to the full list at /experience/, which groups roles by `org`
+// (spell it the same way each time). Order here doesn't matter: both pages
+// sort by date.
+export type Role = {
+  start: Month;
+  end?: Month;
   title: string;
   org: string;
   description?: string;
 };
 
-// Newest first, in every list below.
-export const experience: TimelineEntry[] = [
+export const experience: Role[] = [
   {
-    dates: "Aug 2026 – Present",
+    start: "2026-08",
     title: "Teaching Assistant",
     org: "BITS Pilani Library",
     description:
       "Part of the student team maintaining and improving the BITS Pilani Library website.",
   },
   {
-    dates: "Feb 2026 – Present",
+    start: "2026-02",
     title: "Back End Developer",
     org: "Students' Union Technical Team, BITS Pilani",
   },
 ];
 
-export const volunteering: TimelineEntry[] = [
+export const volunteering: Role[] = [
   {
-    dates: "Jun 2026 – Present",
+    start: "2026-06",
     title: "Project Co-Lead, Pilani Ki Pathshala",
     org: "Nirmaan Organization, BITS Pilani chapter",
   },
   {
-    dates: "Sep 2025 – Jun 2026",
+    start: "2025-09",
+    end: "2026-06",
     title: "Volunteer, Pilani Ki Pathshala",
     org: "Nirmaan Organization, BITS Pilani chapter",
     description: "Taught underprivileged kids in Pilani, Rajasthan.",
   },
 ];
 
-// Each project gets its own page at /projects/<slug>/. The short description
-// shows in the list; the full write-up lives in content/projects/<slug>.md
+// Listed in this order. Each project gets its own page at /projects/<slug>/.
+// The short description shows in the list; the full write-up lives in content/projects/<slug>.md
 // (if that file is missing, the page falls back to the short description).
 export type Project = {
   slug: string;

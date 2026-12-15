@@ -35,12 +35,12 @@ export default function Home() {
 
       <section id="experience">
         <h2>Experience</h2>
-        <Timeline items={experience} />
+        <Timeline roles={experience} more={{ href: "/experience/", label: "All experience" }} />
       </section>
 
       <section id="volunteering">
         <h2>Volunteering</h2>
-        <Timeline items={volunteering} />
+        <Timeline roles={volunteering} more={{ href: "/experience/#volunteering", label: "All volunteering" }} />
       </section>
 
       {/* Appears once there is a published post in content/writing */}
