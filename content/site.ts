@@ -63,6 +63,8 @@ export type Project = {
   name: string;
   description: string;
   tags: string[];
+  /** Shown on the home page. Every project is listed at /projects/. */
+  pinned?: boolean;
   /** Source code link, shown on the project's page. */
   repo?: string;
   /** Live site link, shown on the project's page. */
@@ -72,6 +74,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "all-ac",
+    pinned: true,
     year: "2026",
     name: "all-AC",
     description:
@@ -82,6 +85,7 @@ export const projects: Project[] = [
   },
   {
     slug: "shade",
+    pinned: true,
     year: "2026",
     name: "shade",
     description:
@@ -91,6 +95,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bosm-2026",
+    pinned: true,
     year: "2026",
     name: "BOSM 2026 backend",
     description:

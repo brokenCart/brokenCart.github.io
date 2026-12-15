@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main>
-      <Breadcrumb section={{ href: "/#projects", label: "Projects" }} />
+      <Breadcrumb section={{ href: "/projects/", label: "Projects" }} />
       <h1>{project.name}</h1>
       <dl className="facts">
         <dt>Year</dt>

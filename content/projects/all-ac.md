@@ -1,6 +1,6 @@
 A tracker for DSA problems solved across sheets and platforms. The name comes from AC, the judge verdict for a fully accepted solution.
 
-> “This one was vibecoded: I came up with the idea, and an AI coding agent wrote most of the code.”
+**NOTE:** This one was vibecoded: I came up with the idea, and an AI coding agent wrote most of the code.
 
 ## Why
 

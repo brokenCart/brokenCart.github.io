@@ -1,10 +1,12 @@
 import Link from "next/link";
+import ProjectList from "@/components/ProjectList";
 import Timeline from "@/components/Timeline";
 import { experience, projects, site, volunteering } from "@/content/site";
 import { formatDate, getPublishedPosts } from "@/lib/posts";
 
 export default function Home() {
   const posts = getPublishedPosts();
+  const pinned = projects.filter((p) => p.pinned);
 
   return (
     <main>
@@ -23,21 +25,12 @@ export default function Home() {
 
       <section id="projects">
         <h2>Projects</h2>
-        <ul className="rows">
-          {projects.map((p) => (
-            <li key={p.slug} className="row">
-              <h3 className="row-label">
-                <Link href={`/projects/${p.slug}/`}>{p.name}</Link>
-              </h3>
-              <div>
-                <p>{p.description}</p>
-                <p className="note">
-                  {p.year}, {p.tags.join(", ")}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ProjectList projects={pinned} />
+        {pinned.length < projects.length && (
+          <p className="more">
+            <Link href="/projects/">All {projects.length} projects</Link>
+          </p>
+        )}
       </section>
 
       <section id="experience">

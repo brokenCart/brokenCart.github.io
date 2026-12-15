@@ -1,6 +1,6 @@
 A small terminal coding agent. You give it a task in plain English, and it uses an LLM (through [OpenRouter](https://openrouter.ai/)) to explore, read, write and run Python code inside a sandboxed working directory.
 
-> This is an experimental project with basic guardrails. Don't point it at production workloads or untrusted codebases.
+**NOTE:** This is an experimental project with basic guardrails. Don't point it at production workloads or untrusted codebases.
 
 ## How it works
 

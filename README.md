@@ -28,7 +28,7 @@ npm run build      # static site in ./out
 
 ### Adding a project
 
-1. Add an entry to `projects` in `content/site.ts` with a unique `slug`, plus `repo` for the source link.
+1. Add an entry to `projects` in `content/site.ts` with a unique `slug`, plus `repo` for the source link. Set `pinned: true` to show it on the home page; every project is listed at `/projects/`. Both follow the order in the file.
 2. Write the full description in Markdown at `content/projects/<slug>.md`. It appears at `/projects/<slug>/`, which is where the project's name links. Without the file, the page shows the short description.
 
 ### Adding a résumé
