@@ -1,15 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Tinos } from "next/font/google";
+import { Source_Serif_4 } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const body = Tinos({
+const body = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+  axes: ["opsz"], // finer letterforms at heading sizes, sturdier ones in text
   display: "swap",
-  fallback: ["Times New Roman", "Times", "serif"],
   variable: "--font-body",
+});
+
+// Separate so it downloads only on pages that use italics.
+const italic = Source_Serif_4({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: "italic",
+  display: "swap",
+  preload: false,
+  variable: "--font-italic",
 });
 
 export const metadata: Metadata = {
@@ -29,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={body.variable}>
+    <html lang="en" className={`${body.variable} ${italic.variable}`}>
       <body>
         {children}
         <footer className="site-footer">

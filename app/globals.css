@@ -3,6 +3,7 @@
 :root {
   color-scheme: light dark;
   --body: var(--font-body), serif;
+  --italic: var(--font-italic), serif;
   --mono: ui-monospace, "Courier New", Courier, monospace;
 
   --ground: #c6c6c6;
@@ -44,7 +45,7 @@ body {
   padding: 4rem 1.5rem 2rem;
   background: var(--ground);
   color: var(--ink);
-  font: 1.1875rem/1.5 var(--body);
+  font: 1.125rem/1.55 var(--body);
   overflow-wrap: break-word;
 }
 
@@ -72,6 +73,7 @@ h1 { font-size: clamp(2.75rem, 11vw, 4.25rem); }
 h2 { font-size: 1.875rem; }
 h3, h4 { font-size: inherit; font-weight: 700; }
 p { text-wrap: pretty; }
+em, i, cite { font-family: var(--italic); }
 
 .note { color: var(--ink-soft); }
 p + .note { margin-top: 0.25rem; }
@@ -121,7 +123,7 @@ h1 + p { margin-top: 1rem; }
 .prose ul { list-style: square; }
 .prose ol { list-style: decimal; }
 .prose li + li { margin-top: 0.5em; }
-.prose blockquote { margin-left: 0; margin-right: 0; padding-inline: 1.4em; font-style: italic; }
+.prose blockquote { margin-left: 0; margin-right: 0; padding-inline: 1.4em; font-family: var(--italic); font-style: italic; }
 .prose code { font-family: var(--mono); font-size: 0.85em; }
 .prose pre {
   padding: 0.9rem 1rem;
@@ -138,7 +140,7 @@ h1 + p { margin-top: 1rem; }
 
 /* ---------- Phones ---------- */
 @media (max-width: 40rem) {
-  body { padding: 1.5rem 1.25rem 1.5rem; font-size: 1.125rem; }
+  body { padding: 1.5rem 1.25rem 1.5rem; font-size: 1.0625rem; }
   .row { grid-template-columns: 1fr; }
   /* stacked above its roles, the organisation needs to read as their heading */
   .org { margin-bottom: 0.75rem; }
