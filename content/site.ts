@@ -80,6 +80,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "diel",
+    pinned: true,
+    year: "2026",
+    name: "Diel",
+    description:
+      "A health tracker for water, food, workouts and sleep, vibecoded as an installable web app. Entries are saved on the device first and synced in the background, so logging works without a connection.",
+    repo: "https://github.com/brokenCart/diel",
+  },
+  {
     slug: "all-ac",
     pinned: true,
     year: "2026",
@@ -91,7 +100,6 @@ export const projects: Project[] = [
   },
   {
     slug: "shade",
-    pinned: true,
     year: "2026",
     name: "shade",
     description:
